@@ -54,7 +54,7 @@ output = get_output(
     '%(iishome)s\\appcmd.exe list config "%(iissitename)s" -section:system.webServer/rewrite/allowedServerVariables'
 )
 
-headers = "HTTP_CIOC_FRIENDLY_RECORD_URL HTTP_CIOC_FRIENDLY_RECORD_URL_ROOT HTTP_X_FORWARDED_PROTO HTTP_CIOC_USING_SSL HTTP_CIOC_SSL_POSSIBLE RESPONSE_LOCATION".split()
+headers = ["HTTP_CIOC_FRIENDLY_RECORD_URL", "HTTP_CIOC_FRIENDLY_RECORD_URL_ROOT", "HTTP_X_FORWARDED_PROTO", "HTTP_CIOC_USING_SSL", "HTTP_CIOC_SSL_POSSIBLE", "RESPONSE_LOCATION"]
 for header in headers:
     if re.search(' name="' + header + '"', output):
         # already set

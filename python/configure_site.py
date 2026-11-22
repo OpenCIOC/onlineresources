@@ -1,5 +1,5 @@
-import os
 import argparse
+import os
 import shutil
 import subprocess
 
@@ -116,7 +116,7 @@ def main():
 
     for (
         header
-    ) in "HTTP_CIOC_FRIENDLY_RECORD_URL HTTP_CIOC_FRIENDLY_RECORD_URL_ROOT HTTP_X_FORWARDED_PROTO HTTP_CIOC_USING_SSL HTTP_CIOC_SSL_POSSIBLE RESPONSE_LOCATION HTTP_CIOC_SSL_HSTS".split():
+    ) in ["HTTP_CIOC_FRIENDLY_RECORD_URL", "HTTP_CIOC_FRIENDLY_RECORD_URL_ROOT", "HTTP_X_FORWARDED_PROTO", "HTTP_CIOC_USING_SSL", "HTTP_CIOC_SSL_POSSIBLE", "RESPONSE_LOCATION", "HTTP_CIOC_SSL_HSTS"]:
         subprocess.call(
             [
                 appcmd_exe,

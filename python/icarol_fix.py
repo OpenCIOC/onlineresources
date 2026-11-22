@@ -19,11 +19,13 @@ import sys
 sys.path.append(".")
 sys.path.append("tools")
 
+import os
+
 import icarol_sync
+import requests
+
 from cioc.core import config
 from cioc.core import constants as const
-import os
-import requests
 
 
 def run_update(argv, dest, files):
@@ -50,7 +52,7 @@ def run_update(argv, dest, files):
 
 
 run_update(
-    "--type full https://ontario.cioc.ca/ tools".split(),
+    ["--type", "full", "https://ontario.cioc.ca/", "tools"],
     r"Y:\work\other clients\O211SC\iCarolLoads\ONT",
     [
         "ONFull20141107T151508_counts.json",

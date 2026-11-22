@@ -23,8 +23,11 @@ def _get_file_list_dir(root):
 
 
 def _get_file_list_html(root):
-    import six.moves.urllib.request, six.moves.urllib.error, six.moves.urllib.parse
     import re
+
+    import six.moves.urllib.error
+    import six.moves.urllib.parse
+    import six.moves.urllib.request
 
     filere = re.compile('<a href="([^"/]+)">')
 
@@ -43,7 +46,7 @@ def get_file_list(root):
 
 
 def install_base_packages(opts):
-    base_packages = set("Beaker lxml MarkupSafe pyodbc zope.interface pycrypto".split())
+    base_packages = set(["Beaker", "lxml", "MarkupSafe", "pyodbc", "zope.interface", "pycrypto"])
     files = get_file_list(opts.root)
 
     import os

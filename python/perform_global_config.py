@@ -1,8 +1,8 @@
 import os
-import sys
 import subprocess
-from urllib.request import urlretrieve
+import sys
 from tempfile import gettempdir
+from urllib.request import urlretrieve
 
 
 def main():
@@ -18,7 +18,7 @@ def main():
     ]:
         subprocess.call(["setx", env_var, value])
 
-    features = "IIS-WebServerRole IIS-WebServer IIS-ISAPIExtensions IIS-ASP IIS-ASPNET45 IIS-HttpCompressionDynamic IIS-Performance IIS-IPSecurity IIS-CGI IIS-ManagementScriptingTools IIS-LegacyScripts IIS-HttpTracing IIS-RequestMonitor".split()
+    features = ["IIS-WebServerRole", "IIS-WebServer", "IIS-ISAPIExtensions", "IIS-ASP", "IIS-ASPNET45", "IIS-HttpCompressionDynamic", "IIS-Performance", "IIS-IPSecurity", "IIS-CGI", "IIS-ManagementScriptingTools", "IIS-LegacyScripts", "IIS-HttpTracing", "IIS-RequestMonitor"]
     features = ["/FeatureName:" + x for x in features]
     subprocess.call(["dism", "/Online", "/Enable-Feature"] + features + ["/All"])
 

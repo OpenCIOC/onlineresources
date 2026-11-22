@@ -1,7 +1,8 @@
-import os
-import sys
-import subprocess
 import argparse
+import os
+import subprocess
+import sys
+
 from cioc.core.utils import write_file
 
 site_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))

@@ -15,14 +15,14 @@
 # =========================================================================================
 
 
+import configparser
+import getopt
 import os
 import sys
 
-import win32serviceutil
-import win32service
 import win32event
-import getopt
-import configparser
+import win32service
+import win32serviceutil
 
 
 def getServiceClassString(o, argv):
@@ -217,7 +217,7 @@ def getCfgNameFromRegistry(svc_name):
 
 
 def custom_usage():
-    print("")
+    print()
     print(
         "Option for wsgi deployments as windows services. This option is mandatory! :"
     )
@@ -310,9 +310,9 @@ def handle_command_line(argv):
 
 
 def listServices():
+    import prettytable
     import win32api
     import win32con
-    import prettytable
 
     wsgi_svcs = prettytable.PrettyTable(["name", "display name"])
     wsgi_svcs.set_field_align("name", "l")
@@ -338,7 +338,6 @@ def listServices():
                         "System\\CurrentControlSet\\Services\\" + svc_name,
                     )
                     try:
-                        pass
                         wsgi_svcs.add_row(
                             [
                                 svc_name,
