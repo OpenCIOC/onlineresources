@@ -236,7 +236,7 @@ def parse_related_records(
                 external_id = related["id"] = args.idmap[(related_num, related["type"])]
             except KeyError:
                 raise Exception(
-                    f"Can't build relationship to {related['type']} {related_num} for {record['type']} {num} because there is no known ICarol ID"
+                    f"While parsing related records, can't build relationship to {related['type']} {related_num} for {record['type']} {num} because there is no known ICarol ID"
                 )
         else:
             external_id = related["id"] = int(external_id, 10)
@@ -357,7 +357,7 @@ def update_program_at_sites(
             # so this would leak a program?
             # This won't be reached because it's alredy checked during initial parse
             print(
-                f"Can't build relationship to Site {prog_at_site.site_num} for Program {num} because there is no known ICarol ID",
+                f"While updating program at site, can't build relationship to Site {prog_at_site.site_num} for Program {num} because there is no known ICarol ID",
                 file=sys.stderr,
             )
             continue
@@ -431,12 +431,12 @@ def sync_record(
         record_languages = parse_change_to_model(args, datachange, record_num)
     except Exception as e:
         print(
-            f"Failed to create/update {olscode} {record_num}/{external_id} due to an error.",
+            f"Failed to create/update {olscode} {record_num} with {external_id} due to an error.",
             e,
             file=sys.stderr,
         )
         print(
-            f"Failed to create/update {olscode} {record_num}/{external_id} due to a change parse error.",
+            f"Failed to create/update {olscode} {record_num} with {external_id} due to a change parse error.",
             # traceback.format_exc(chain=False),
             e,
             datachange,
