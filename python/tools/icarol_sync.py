@@ -15,11 +15,8 @@
 # =========================================================================================
 
 import argparse
-from collections import namedtuple, defaultdict, Counter
 import copy
-from io import StringIO
 import datetime
-from glob import glob
 import itertools
 import json
 import os
@@ -27,9 +24,12 @@ import subprocess
 import sys
 import tempfile
 import traceback
+import zipfile
+from collections import Counter, defaultdict, namedtuple
+from glob import glob
+from io import StringIO
 from urllib.parse import urljoin
 from zipfile import ZipFile
-import zipfile
 
 import requests
 from lxml import etree
@@ -39,10 +39,10 @@ try:
 except ImportError:
     sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
-from tools.toolslib import fakerequest
-
-from cioc.core import constants as const, config, email, bufferedzip
+from cioc.core import bufferedzip, config, email
+from cioc.core import constants as const
 from cioc.core.utf8csv import open_csv_reader, write_csv_to_zip
+from tools.toolslib import fakerequest
 
 CREATE_NO_WINDOW = 0x08000000
 creationflags = 0
@@ -259,8 +259,7 @@ def calculate_deletion_list(lang, url, args, **kwargs):
     dest_file = args.dest_file[:-4] + "_full_list.zip"
     update_environ("ALLEXPORTFILES", dest_file)
     with open(dest_file, "wb") as fd:
-        for chunk in r.iter_content(chunk_size=8192):
-            fd.write(chunk)
+        fd.writelines(r.iter_content(chunk_size=8192))
 
     to_delete_count = 0
     to_delete_percent = 0
@@ -300,13 +299,12 @@ def calculate_deletion_list(lang, url, args, **kwargs):
         dest_file = args.dest_file[:-4] + "_delete.zip"
         update_environ("ALLEXPORTFILES", dest_file)
         update_environ("SYNCEXPORTFILES", dest_file)
-        with open(dest_file, "wb") as fd:
-            with bufferedzip.BufferedZipFile(fd, "w", zipfile.ZIP_DEFLATED) as zip:
-                write_csv_to_zip(
-                    zip,
-                    itertools.chain([header], to_delete),
-                    os.path.basename(dest_file)[:-4] + ".csv",
-                )
+        with open(dest_file, "wb") as fd, bufferedzip.BufferedZipFile(fd, "w", zipfile.ZIP_DEFLATED) as zip:
+            write_csv_to_zip(
+                zip,
+                itertools.chain([header], to_delete),
+                os.path.basename(dest_file)[:-4] + ".csv",
+            )
 
     else:
         csv_file = open_zipfile(dest_file)
@@ -318,11 +316,10 @@ def calculate_deletion_list(lang, url, args, **kwargs):
         dest_file = args.dest_file[:-4] + "_delete.zip"
         update_environ("ALLEXPORTFILES", dest_file)
         update_environ("SYNCEXPORTFILES", dest_file)
-        with open(dest_file, "wb") as fd:
-            with bufferedzip.BufferedZipFile(fd, "w", zipfile.ZIP_DEFLATED) as zip:
-                write_csv_to_zip(
-                    zip, [header], os.path.basename(dest_file)[:-4] + ".csv"
-                )
+        with open(dest_file, "wb") as fd, bufferedzip.BufferedZipFile(fd, "w", zipfile.ZIP_DEFLATED) as zip:
+            write_csv_to_zip(
+                zip, [header], os.path.basename(dest_file)[:-4] + ".csv"
+            )
 
     return to_delete_percent, to_delete_count, record_counts
 
@@ -422,7 +419,7 @@ def init_xmlschema():
         xmlschema_elements[type] = schema_part_prep(schema_doc, name, type)
 
     element = schema_doc.getroot().find(
-        "./{xs}element[@name='Source']//{xs}sequence".format(xs=XSD)
+        f"./{XSD}element[@name='Source']//{XSD}sequence"
     )
     element.getparent().remove(element)
     element = element[0]
@@ -440,7 +437,7 @@ def _validate_part(error_log, counts, iterable, root, tagname, schema, elements)
         try:
             event, element = next(iterable)
         except StopIteration:
-            return None
+            return
 
         if event == "start" and element.tag in elements:
             saw[element.tag] += 1
@@ -567,7 +564,7 @@ def email_log(args, outputstream, report, validation_errors, is_error):
         )
     except Exception as e:
         raise Exception(
-            "unable to send email log: {},{}".format(outputstream.getvalue(), str(e)),
+            f"unable to send email log: {outputstream.getvalue()},{e!s}",
             e,
         )
 
@@ -625,7 +622,7 @@ def process_language(args, lang):
     except requests.HTTPError:
         pass
 
-    except Exception as e:
+    except Exception:
         sys.stderr.write("ERROR: Something went wrong generating the AIRS export:\n")
         sys.stderr.write(traceback.format_exc())
 

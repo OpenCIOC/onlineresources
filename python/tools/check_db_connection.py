@@ -1,15 +1,14 @@
 import argparse
-import sys
 import os
+import sys
 
 try:
     import cioc  # NOQA
 except ImportError:
     sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
-from tools.toolslib import Context
-
 from cioc.core import constants as const
+from tools.toolslib import Context
 
 const.update_cache_values()
 

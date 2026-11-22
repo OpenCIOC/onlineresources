@@ -21,27 +21,25 @@ import os
 import subprocess
 import sys
 
-from tools.toolslib import Context
-
 from cioc.core import constants as const
+from tools.toolslib import Context
 
 
 def export(args, conn, filename, sql):
     filename = os.path.join(args.destdir, filename)
-    with open(filename, "wb") as fd:
-        with conn.execute(sql) as cursor:
-            fd.write(codecs.BOM_UTF8)
-            writer = csv.writer(fd)
-            writer.writerow([d[0] for d in cursor.description])
-            while True:
-                rows = cursor.fetchmany(10000)
-                if not rows:
-                    break
+    with open(filename, "wb") as fd, conn.execute(sql) as cursor:
+        fd.write(codecs.BOM_UTF8)
+        writer = csv.writer(fd)
+        writer.writerow([d[0] for d in cursor.description])
+        while True:
+            rows = cursor.fetchmany(10000)
+            if not rows:
+                break
 
-                writer.writerows(
-                    tuple(y.encode("utf-8") if isinstance(y, str) else y for y in x)
-                    for x in rows
-                )
+            writer.writerows(
+                tuple(y.encode("utf-8") if isinstance(y, str) else y for y in x)
+                for x in rows
+            )
 
     return filename
 

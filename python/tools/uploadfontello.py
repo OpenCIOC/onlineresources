@@ -6,7 +6,6 @@ import traceback
 
 import boto
 import boto.s3
-
 import sass
 
 try:
@@ -14,7 +13,8 @@ try:
 except ImportError:
     sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
-from cioc.core import constants as const, config
+from cioc.core import config
+from cioc.core import constants as const
 
 const.update_cache_values()
 files = [

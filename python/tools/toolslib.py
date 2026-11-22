@@ -4,18 +4,17 @@ import sys
 import typing as t
 from dataclasses import dataclass, field
 
-from pyramid.decorator import reify
 import pyodbc
+from pyramid.decorator import reify
 
 try:
     import cioc  # NOQA
 except ImportError:
     sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
-from cioc.core import constants as const, request, config, email
+from cioc.core import config, email, request
+from cioc.core import constants as const
 from cioc.core.connection import ConnectionError
-
-import typing as t
 
 if t.TYPE_CHECKING:
     from functools import cached_property as reify
@@ -79,7 +78,7 @@ class FileWriteDetector:
     def is_dirty(self) -> bool:
         return self.__dirty
 
-    def write(self, string: str) -> t.Optional[int]:
+    def write(self, string: str) -> int | None:
         self.__dirty = True
         return self.__obj.write(string)
 
@@ -110,7 +109,7 @@ def get_config_item(args: ArgsType, key: str, default: str) -> str: ...
 
 
 @t.overload
-def get_config_item(args: ArgsType, key: str, default: None) -> t.Optional[str]: ...
+def get_config_item(args: ArgsType, key: str, default: None) -> str | None: ...
 
 
 @t.overload
@@ -141,7 +140,7 @@ def email_log(
     is_error: bool,
     config_base: str,
     *,
-    to: t.Optional[str] = None,
+    to: str | None = None,
 ):
     try:
         author = get_config_item(
@@ -166,7 +165,7 @@ def email_log(
         )
     except Exception as e:
         raise Exception(
-            f"unable to send email log: {outputstream.getvalue()},{str(e)}",
+            f"unable to send email log: {outputstream.getvalue()},{e!s}",
             e,
         )
 

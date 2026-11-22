@@ -16,50 +16,46 @@
 from __future__ import annotations
 
 import argparse
-from collections import namedtuple, defaultdict
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass, field
-import datetime
-from io import StringIO, TextIOWrapper
-from itertools import zip_longest
-from operator import itemgetter
 import os
 import re
 import sys
 import tempfile
 import threading
 import traceback
+import typing as t
 import urllib.parse
+from collections import defaultdict, namedtuple
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass, field
+from io import StringIO, TextIOWrapper
+from itertools import zip_longest
+from operator import itemgetter
 
 import boto3
-import isodate
 import requests
 
-import typing as t
-
 if t.TYPE_CHECKING:
-    from mypy_boto3_s3.client import S3Client
     import pyodbc
+    from mypy_boto3_s3.client import S3Client
 
 try:
-    import cioc  # NOQA
+    import cioc
 
     assert cioc
 except ImportError:
     sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
+from cioc.core import constants as const
+from cioc.core import syslanguage
+from cioc.core.utf8csv import UTF8CSVWriter
 from tools.toolslib import (
     ArgsType,
     Context,
     FileWriteDetector,
-    get_config_item,
     email_log,
     get_bulk_connection,
+    get_config_item,
 )
-
-from cioc.core import constants as const
-from cioc.core import syslanguage
-from cioc.core.utf8csv import UTF8CSVWriter
 
 CREATE_NO_WINDOW = 0x08000000
 creationflags = 0
@@ -264,7 +260,7 @@ class TaxonomyArgsType(TaxonomyArgsTypeBase):
     host: str = ""
     s3_bulk_import_bucket: str = ""
     s3_bulk_import_prefix: str = ""
-    languages: t.List[LangSetting] = field(default_factory=list)
+    languages: list[LangSetting] = field(default_factory=list)
 
 
 def fix_datetime(obj, datetime_fields):

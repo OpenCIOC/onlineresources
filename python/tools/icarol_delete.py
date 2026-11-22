@@ -14,11 +14,11 @@
 #  limitations under the License.
 # =========================================================================================
 
+import itertools
 import os
 import sys
-from zipfile import ZipFile
 import zipfile
-import itertools
+from zipfile import ZipFile
 
 try:
     import cioc  # NOQA
@@ -79,13 +79,12 @@ def main(previous_name, dest_file):
     to_delete_percent = 100 * to_delete_count / previous_count
 
     dest_file = dest_file[:-4] + "_delete.zip"
-    with open(dest_file, "wb") as fd:
-        with bufferedzip.BufferedZipFile(fd, "w", zipfile.ZIP_DEFLATED) as zip:
-            write_csv_to_zip(
-                zip,
-                itertools.chain([header], to_delete),
-                os.path.basename(dest_file)[:-4] + ".csv",
-            )
+    with open(dest_file, "wb") as fd, bufferedzip.BufferedZipFile(fd, "w", zipfile.ZIP_DEFLATED) as zip:
+        write_csv_to_zip(
+            zip,
+            itertools.chain([header], to_delete),
+            os.path.basename(dest_file)[:-4] + ".csv",
+        )
 
     return to_delete_percent, to_delete_count, previous_count
 

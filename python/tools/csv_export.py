@@ -15,12 +15,12 @@
 # =========================================================================================
 
 import argparse
-from io import StringIO
 import datetime
 import os
 import subprocess
 import sys
 import traceback
+from io import StringIO
 from urllib.parse import urljoin
 from zipfile import ZipFile
 
@@ -31,9 +31,9 @@ try:
 except ImportError:
     sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
+from cioc.core import config, email
+from cioc.core import constants as const
 from tools.toolslib import fakerequest
-
-from cioc.core import constants as const, config, email
 
 const.update_cache_values()
 

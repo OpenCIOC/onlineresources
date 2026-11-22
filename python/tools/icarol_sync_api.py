@@ -1,17 +1,17 @@
 import argparse
-import os
 import operator
+import os
 import sys
 import traceback
 import typing as t
-from io import StringIO
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
+from io import StringIO
 
-from simple_icarol_api import ICarolClient, model
 from lxml import etree
+from simple_icarol_api import ICarolClient, model
 
 try:
     import cioc  # NOQA
@@ -23,7 +23,7 @@ from cioc.core import constants as const
 from cioc.core import syslanguage
 
 if t.TYPE_CHECKING:
-    from pyodbc import Connection, Row, Cursor
+    from pyodbc import Connection, Cursor, Row
 
 
 const.update_cache_values()
@@ -32,9 +32,9 @@ from tools.toolslib import (
     ArgsType,
     Context,
     FileWriteDetector,
-    get_config_item,
-    email_log,
     drain_pending_email,
+    email_log,
+    get_config_item,
 )
 
 
@@ -42,9 +42,9 @@ from tools.toolslib import (
 class ProgramAtSiteInfo:
     site_num: str
     record_details: dict
-    site_id: t.Optional[int] = None
-    program_at_site_name: t.Optional[str] = None
-    program_at_site_id: t.Optional[int] = None
+    site_id: int | None = None
+    program_at_site_name: str | None = None
+    program_at_site_id: int | None = None
 
 
 @dataclass
@@ -90,8 +90,8 @@ class MyArgsType(ArgsType):
     fields_matchers: dict[str, t.Callable[[list[str]], list[str]]] = field(
         default_factory=dict
     )
-    idmap: dict[tuple[str, str], t.Optional[int]] = field(default_factory=dict)
-    id_generator: t.Optional[t.Iterator[int]] = field(
+    idmap: dict[tuple[str, str], int | None] = field(default_factory=dict)
+    id_generator: t.Iterator[int] | None = field(
         default_factory=lambda: iter(range(12_000_000, 15_000_000))
     )
     skip_unknown_value_fields: t.Iterable[str] = field(default_factory=list)
@@ -143,13 +143,13 @@ def get_deletes_to_send(conn: "Connection") -> "Cursor":
 
 def parse_sub_xml(
     element: etree._Element,
-) -> t.Union[list[t.Union[dict[str, t.Any], str]], dict[str, t.Any], str, None]:
+) -> list[dict[str, t.Any] | str] | dict[str, t.Any] | str | None:
     if element.get("_empty_list", "") == "1":
         return []
 
     if len(element) and element[0].tag == "item":
         return t.cast(
-            list[t.Union[dict[str, t.Any], str]],
+            list[dict[str, t.Any] | str],
             [parse_sub_xml(sub) for sub in element],
         )
     if element.text and not element.keys() and not len(element):
@@ -422,10 +422,10 @@ def update_program_at_sites(
 def sync_record(
     args: MyArgsType,
     record_num: str,
-    external_id: t.Optional[str],
+    external_id: str | None,
     olscode: str,
     datachange: str,
-) -> tuple[t.Optional[str], bool] | tuple[t.Optional[str], bool, bool, bool]:
+) -> tuple[str | None, bool] | tuple[str | None, bool, bool, bool]:
     record_had_error = False
     try:
         record_languages = parse_change_to_model(args, datachange, record_num)
@@ -562,7 +562,7 @@ def mark_change_completed(
     args: MyArgsType,
     conn: "Connection",
     record_num: str,
-    external_id: t.Optional[str],
+    external_id: str | None,
     olscode: str,
     export_date: datetime | None,
     postal_code_error: bool,

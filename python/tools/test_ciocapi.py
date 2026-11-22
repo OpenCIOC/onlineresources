@@ -14,12 +14,11 @@
 #  limitations under the License.
 # =========================================================================================
 
-import sys
 import argparse
-from urllib.parse import urljoin
-
-from xml.etree import ElementTree as ET
+import sys
 from datetime import date, timedelta
+from urllib.parse import urljoin
+from xml.etree import ElementTree as ET
 
 import requests
 

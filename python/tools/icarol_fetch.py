@@ -18,23 +18,22 @@ from __future__ import annotations
 
 import argparse
 import json
-import pprint
-import time
-import re
-from queue import Queue
-from collections import namedtuple
-from io import StringIO, TextIOWrapper
 import os
+import pprint
+import re
 import sys
 import tempfile
-import typing as t
+import time
 import traceback
+import typing as t
 import urllib.parse
-from collections import OrderedDict
-from datetime import datetime
+from collections import OrderedDict, namedtuple
 from dataclasses import dataclass, field
-from threading import Thread
+from datetime import datetime
+from io import StringIO, TextIOWrapper
 from operator import itemgetter
+from queue import Queue
+from threading import Thread
 
 import boto3
 import isodate
@@ -53,16 +52,14 @@ const.update_cache_values()
 from cioc.core import syslanguage
 from cioc.core.utf8csv import UTF8CSVWriter
 from cioc.web.import_.upload import process_import
-
 from tools.toolslib import (
     ArgsType,
     Context,
     FileWriteDetector,
-    get_config_item,
     email_log,
     get_bulk_connection,
+    get_config_item,
 )
-
 
 if t.TYPE_CHECKING:
     from mypy_boto3_s3.client import S3Client as Client
@@ -392,7 +389,7 @@ def pager(iterable, page_size=10):
 
 
 def get_record_list(
-    args: MyArgsType, modifiedSince: t.Optional[str] = None, lang: str = "en"
+    args: MyArgsType, modifiedSince: str | None = None, lang: str = "en"
 ) -> list:
     url = "https://" + args.host + "/api/records/"
     params = {"key": args.key, "service": "0", "lang": lang}
@@ -418,7 +415,7 @@ def get_record_list(
 
 
 def get_records(
-    args: MyArgsType, id: t.Union[list[int], int], lang: str = "en"
+    args: MyArgsType, id: list[int] | int, lang: str = "en"
 ) -> list:
     url = "https://" + args.host + "/api/record/"
     if not isinstance(id, list):
@@ -698,7 +695,7 @@ def check_db_state(context: Context, args: MyArgsType):
     args.next_modified_since = datetime.now()
 
 
-def format_modified_date(modified_since: t.Optional[datetime]):
+def format_modified_date(modified_since: datetime | None):
     if modified_since is None:
         return "any"
 
