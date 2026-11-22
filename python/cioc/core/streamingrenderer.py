@@ -1,17 +1,17 @@
-import sys, io
+import io
+import sys
 from queue import Queue
 from threading import Thread
 
 from mako.runtime import Context
-
 from pyramid_mako import (
     MakoLookupTemplateRenderer,
     MakoRendererFactory,
+    MakoRenderingException,
     PkgResourceTemplateLookup,
     parse_options_from_settings,
-    MakoRenderingException,
-    text_error_template,
     reraise,
+    text_error_template,
 )
 
 SENTINEL = object()

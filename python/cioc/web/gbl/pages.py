@@ -16,8 +16,8 @@
 
 import logging
 
-from pyramid.view import view_config
 from pyramid.exceptions import NotFound
+from pyramid.view import view_config
 
 from cioc.core import viewbase
 from cioc.core.i18n import gettext as _

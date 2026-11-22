@@ -17,8 +17,8 @@
 import logging
 from urllib.parse import urljoin
 
+from pyramid.httpexceptions import HTTPFound, HTTPNotFound
 from pyramid.view import view_config
-from pyramid.httpexceptions import HTTPNotFound, HTTPFound
 
 from cioc.core import viewbase
 

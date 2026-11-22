@@ -21,15 +21,17 @@
 # software, please contact CIOC via their website above.
 # ==================================================================
 
-import os
 import copy
 import logging
+import os
 from zipfile import ZipFile
 
-from pyramid.view import view_config, view_defaults
 from lxml import etree
+from pyramid.view import view_config, view_defaults
 
-from cioc.core import validators as validators, i18n, constants as const, viewbase
+from cioc.core import constants as const
+from cioc.core import i18n, viewbase
+from cioc.core import validators as validators
 
 _ = i18n.gettext
 

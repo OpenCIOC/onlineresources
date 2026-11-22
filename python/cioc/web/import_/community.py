@@ -15,15 +15,16 @@
 # =========================================================================================
 
 
-import os
 import logging
+import os
 from io import BytesIO
 from zipfile import ZipFile
 
-from pyramid.view import view_config, view_defaults
 from lxml import etree
+from pyramid.view import view_config, view_defaults
 
-from cioc.core import validators as validators, i18n
+from cioc.core import i18n
+from cioc.core import validators as validators
 from cioc.web.admin.viewbase import AdminViewBase
 
 _ = i18n.gettext
@@ -133,7 +134,7 @@ class CommunityUpload(AdminViewBase):
             data = zipfile.read(files[0])
             zipfile.close()
             file.close()
-        except Exception as e:
+        except Exception:
             file.seek(0)
             data = file.read()
             file.close()

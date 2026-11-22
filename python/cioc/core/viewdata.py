@@ -17,14 +17,13 @@
 
 import logging
 import re
+import typing as t
 
 from pyramid.decorator import reify
 
 import cioc.core.constants as const
 from cioc.core.basetypes import IsIDType
 from cioc.core.security import get_remote_ip
-
-import typing as t
 
 if t.TYPE_CHECKING:
     from functools import cached_property as reify
@@ -420,10 +419,10 @@ class ViewData:
 
 _printmode_re = re.compile(
     "^(details.asp)|(browseby.*)|(mailform.asp)|(processRecordList.asp)|(report_.*)|(.*results.asp)|(.*_list.asp)|(.*stats.*)|(whatsnew.asp)|(chklst_edit.asp)|(users(_history)?.asp)|(viewlist.asp)|(checklist)|(listvalues)|(interests)|(publication)$",
-    re.I,
+    re.IGNORECASE,
 )
-_printmode_cic_details_re = re.compile("^[A-Z]{3}[0-9]{4,5}$", re.I)
-_printmode_vol_details_re = re.compile("^V-[A-Z]{3}[0-9]{4,5}$", re.I)
+_printmode_cic_details_re = re.compile("^[A-Z]{3}[0-9]{4,5}$", re.IGNORECASE)
+_printmode_vol_details_re = re.compile("^V-[A-Z]{3}[0-9]{4,5}$", re.IGNORECASE)
 
 
 def _get_view_type(cursor, request):

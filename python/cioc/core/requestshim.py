@@ -14,6 +14,7 @@
 #  limitations under the License.
 # =========================================================================================
 
+import typing as t
 from collections.abc import Mapping
 
 # 3rd party
@@ -22,10 +23,8 @@ from webob.cookies import make_cookie
 
 # this app
 from cioc.core import syslanguage
-from cioc.core.request import CiocRequestMixin
 from cioc.core.modelstate import ModelState
-
-import typing as t
+from cioc.core.request import CiocRequestMixin
 
 if t.TYPE_CHECKING:
     from functools import cached_property as reify

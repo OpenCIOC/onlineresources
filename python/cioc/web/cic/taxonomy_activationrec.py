@@ -21,8 +21,8 @@ import logging
 log = logging.getLogger(__name__)
 
 # Python Libraries
-from itertools import chain
 from collections import namedtuple
+from itertools import chain
 
 # 3rd Party Libraries
 from pyramid.view import view_config, view_defaults

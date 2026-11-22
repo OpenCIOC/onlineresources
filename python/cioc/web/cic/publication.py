@@ -16,20 +16,20 @@
 
 
 # stdlib
-import logging
-
-import xml.etree.ElementTree as ET
 import collections
+import logging
+import xml.etree.ElementTree as ET
 
 # 3rd party
-from formencode import Schema, ForEach, Any, variabledecode
+from formencode import Any, ForEach, Schema, variabledecode
 from pyramid.view import view_config, view_defaults
 
-# this app
-from cioc.core import validators, constants as const
-from cioc.core.listformat import format_pub_list
+from cioc.core import constants as const
 
+# this app
+from cioc.core import validators
 from cioc.core.i18n import gettext as _
+from cioc.core.listformat import format_pub_list
 from cioc.web.cic.viewbase import CicViewBase
 
 log = logging.getLogger(__name__)
@@ -126,7 +126,7 @@ class Publication(CicViewBase):
     def list(self):
         request = self.request
         user = request.user
-        pop = not not request.params.get("pop")
+        pop = bool(request.params.get("pop"))
 
         if (
             not user.cic

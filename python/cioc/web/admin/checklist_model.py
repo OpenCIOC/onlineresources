@@ -16,10 +16,12 @@
 
 
 from formencode import validators
-from pyramid.decorator import reify
 from markupsafe import Markup
+from pyramid.decorator import reify
 
-from cioc.core import constants as const, i18n, validators as ciocvalidators
+from cioc.core import constants as const
+from cioc.core import i18n
+from cioc.core import validators as ciocvalidators
 
 _ = lambda x: x
 
@@ -116,16 +118,13 @@ class CheckListModel:
         if not self.FieldNameSrc and self.FieldName:
             return None
 
-        return """
+        return f"""
             SELECT ISNULL(FieldDisplay, FieldName) Name
-            FROM {src}_FieldOption fo
-            LEFT JOIN {src}_FieldOption_Description fod
+            FROM {self.FieldNameSrc}_FieldOption fo
+            LEFT JOIN {self.FieldNameSrc}_FieldOption_Description fod
                 ON fo.FieldID=fod.FieldID AND fod.LangID=@@LANGID
-            WHERE fo.FieldName='{name}'
-        """.format(
-            src=self.FieldNameSrc,
-            name=self.FieldName,
-        )
+            WHERE fo.FieldName='{self.FieldName}'
+        """
 
     def can_delete_item(self, chkid, chkusage):
         if not chkusage:

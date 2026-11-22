@@ -19,20 +19,20 @@
 from collections import OrderedDict
 from itertools import groupby
 from operator import attrgetter
-
 from xml.etree import ElementTree as ET
 
 # 3rd party
 from pyramid.httpexceptions import (
-    HTTPUnauthorized,
     HTTPInternalServerError,
     HTTPNotFound,
+    HTTPUnauthorized,
 )
 from pyramid.view import view_config
 
+from cioc.core import i18n, syslanguage
+
 # this app
 from cioc.core.format import textToHTML
-from cioc.core import i18n, syslanguage
 from cioc.core.stat import insert_stat
 from cioc.web.cic import viewbase
 

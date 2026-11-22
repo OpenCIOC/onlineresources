@@ -21,11 +21,12 @@ import logging
 log = logging.getLogger(__name__)
 
 # 3rd Party Libraries
-from pyramid.view import view_config, view_defaults
 from markupsafe import Markup
+from pyramid.view import view_config, view_defaults
 
 # CIOC Libraries
-from cioc.core import constants as const, i18n, validators
+from cioc.core import constants as const
+from cioc.core import i18n, validators
 from cioc.web.cic.viewbase import CicViewBase
 
 templateprefix = "cioc.web.cic:templates/generalheading/"

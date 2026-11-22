@@ -16,15 +16,17 @@
 
 
 # std library
-import logging
 import collections
+import logging
 import xml.etree.ElementTree as ET
 
 # 3rd party libs
 from pyramid.view import view_config, view_defaults
 
+from cioc.core import constants as const
+
 # this app
-from cioc.core import validators, constants as const
+from cioc.core import validators
 from cioc.core.i18n import gettext as _
 from cioc.web.admin.viewbase import AdminViewBase, domain_validator
 
@@ -330,7 +332,7 @@ class EmailValues(AdminViewBase):
         except validators.Invalid as e:
             self._error_page(_("Invalid Domain: %s", self.request) % e.message)
 
-        options["MR"] = not not options["MR"]
+        options["MR"] = bool(options["MR"])
 
         options = Options(**options)
 

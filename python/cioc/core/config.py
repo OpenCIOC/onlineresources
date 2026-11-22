@@ -15,7 +15,6 @@
 # =========================================================================================
 
 import os
-import typing as t
 from configparser import ConfigParser
 
 
@@ -51,7 +50,7 @@ class ConfigManager:
             self.load()
 
 
-_config: t.Optional[ConfigManager] = None
+_config: ConfigManager | None = None
 
 
 def get_config(config_file: str, app_name: str) -> dict:

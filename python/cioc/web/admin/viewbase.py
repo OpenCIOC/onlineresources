@@ -14,9 +14,11 @@
 #  limitations under the License.
 # =========================================================================================
 
-from formencode import Schema, validators, ForEach, All, schema
+from formencode import All, ForEach, Schema, schema, validators
 
-from cioc.core import validators as ciocvalidators, constants as const, syslanguage
+from cioc.core import constants as const
+from cioc.core import syslanguage
+from cioc.core import validators as ciocvalidators
 from cioc.core.viewbase import ViewBase
 
 

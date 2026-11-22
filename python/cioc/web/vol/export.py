@@ -15,9 +15,9 @@
 # =========================================================================================
 
 
-import zipfile
-import tempfile
 import logging
+import tempfile
+import zipfile
 
 from pyramid.response import Response
 from pyramid.view import view_config

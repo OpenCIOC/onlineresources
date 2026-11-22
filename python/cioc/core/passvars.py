@@ -14,17 +14,14 @@
 #  limitations under the License.
 # =========================================================================================
 
-from urllib.parse import urlencode
-from urllib.parse import parse_qs
+import logging
 import posixpath
+from urllib.parse import parse_qs, urlencode
 
-from pyramid import httpexceptions
 from markupsafe import Markup
 
-import cioc.core.syslanguage as syslanguage
+from cioc.core import syslanguage
 from cioc.core.basetypes import IsIDType
-
-import logging
 
 log = logging.getLogger(__name__)
 

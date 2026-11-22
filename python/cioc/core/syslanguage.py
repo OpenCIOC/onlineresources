@@ -15,9 +15,9 @@
 # =========================================================================================
 
 
-from operator import attrgetter
 import datetime
 import typing as t
+from operator import attrgetter
 
 from cioc.core.connection import ConnectionError
 
@@ -168,7 +168,7 @@ _culture_list: list[CultureDescription] = [
     ),
 ]
 
-_culture_cache: t.Optional[dict[str, CultureDescription]] = None
+_culture_cache: dict[str, CultureDescription] | None = None
 
 
 def update_culture_map() -> None:
@@ -190,7 +190,7 @@ def update_cultures(cultures: dict) -> None:
 
 
 _fetched_from_db: bool = False
-_updated: t.Optional[str] = None
+_updated: str | None = None
 
 
 class SupportsConnmgr(t.Protocol):

@@ -18,13 +18,11 @@
 # stdlib
 import logging
 
-
 # 3rd party
 from pyramid.view import view_config, view_defaults
 
 # this app
 from cioc.core import systeminfo
-
 from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
 

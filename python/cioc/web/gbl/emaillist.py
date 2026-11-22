@@ -16,14 +16,15 @@
 
 import logging
 from email.utils import formataddr
-from operator import attrgetter
 from itertools import groupby
+from operator import attrgetter
 
 from pyramid.view import view_config
 
-from cioc.core import viewbase, validators as ciocvalidators
-from cioc.core.i18n import gettext as _
+from cioc.core import validators as ciocvalidators
+from cioc.core import viewbase
 from cioc.core.email import send_email
+from cioc.core.i18n import gettext as _
 from cioc.core.rootfactories import BasicRootFactory
 
 template = "cioc.web.gbl:templates/emaillist.mak"

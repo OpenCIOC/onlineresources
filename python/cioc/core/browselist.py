@@ -25,7 +25,7 @@ except ImportError:
 # 3rd party
 
 # this app
-import cioc.core.i18n as i18n
+from cioc.core import i18n
 
 _ = i18n.gettext
 

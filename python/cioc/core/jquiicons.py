@@ -15,10 +15,9 @@
 # =========================================================================================
 
 import os
-
 import struct
-from zlib import crc32
 from binascii import unhexlify
+from zlib import crc32
 
 
 class FormatError(Exception):

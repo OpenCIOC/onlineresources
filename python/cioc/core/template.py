@@ -16,25 +16,21 @@
 
 
 # stdlib
-import os
-import re
-import posixpath
-import itertools
-from datetime import datetime, timedelta
-import time
-import json
 import glob
-
-from xml.etree import ElementTree as ET
-from urllib.parse import urlparse, parse_qs, urlunparse
-from urllib.parse import urlencode
-from functools import partial
-
+import itertools
+import json
 import logging
+import os
+import posixpath
+import re
+import time
+from datetime import datetime, timedelta
+from functools import partial
+from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
+from xml.etree import ElementTree as ET
 
 # 3rd party
-
-from markupsafe import escape, Markup
+from markupsafe import Markup, escape
 from pyramid.httpexceptions import HTTPNotFound
 from pyramid.path import caller_package
 from pyramid.response import Response
@@ -42,17 +38,14 @@ from pyramid.view import view_config
 
 # this app
 import cioc.core.constants as const
-import cioc.core.syslanguage as syslanguage
-import cioc.core.jquiicons as jquiicons
-import cioc.core.clienttracker as clienttracker
-from cioc.core.i18n import gettext, ngettext, format_date
+from cioc.core import clienttracker, jquiicons, syslanguage
+from cioc.core.i18n import format_date, gettext, ngettext
 from cioc.core.security import sanitize_html_passvars
 from cioc.core.streamingrenderer import (
-    StreamingMakoRendererFactory,
     PkgResourceTemplateLookup,
+    StreamingMakoRendererFactory,
 )
 from cioc.core.utils import read_file
-
 
 log = logging.getLogger(__name__)
 
@@ -632,7 +625,7 @@ _html_operator = {
 
 _html_block_re = re.compile(
     r"\[(IF|FOR|FN|IFNOT|IFANY|IFALL|IFNOTANY|IFNOTALL):([^]\s]+)\](.*?)\[END\1:\2\]",
-    re.I | re.DOTALL,
+    re.IGNORECASE | re.DOTALL,
 )
 _html_values_re = re.compile(r"\[([^]\s]+)\]")
 
@@ -1027,7 +1020,7 @@ class LayoutHeader:
         logomobile = template_values["LogoMobile"]
         banner = template_values["Banner"]
         nologo = not template_values["LogoMobile"] and not template_values["Logo"]
-        anylogo = not not (logo or logomobile)
+        anylogo = bool(logo or logomobile)
         logo_alt_text = escape(
             template_values["LogoAltText"] or template_values["LogoLink"]
         )
@@ -1075,7 +1068,7 @@ class LayoutHeader:
                 "PAGE_TITLE": '<span id="page_name">%s</span>'
                 % self.renderinfo.page_name,
                 "PRINT_MODE": request.viewdata.PrintMode,
-                "QUICK_BAR": not not (request.user and (site_menu or site_bar_menu)),
+                "QUICK_BAR": bool(request.user and (site_menu or site_bar_menu)),
                 "QUICK_LINKS_TITLE": gettext("Quick Links:", request),
                 "SITE_BAR_ITEMS": site_bar_items,
                 "SITE_BAR_MENU": site_bar_menu,

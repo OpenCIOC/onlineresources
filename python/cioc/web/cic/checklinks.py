@@ -3,15 +3,15 @@ import logging
 import typing as t
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
-from uuid import uuid4
 
+import requests
 from pyramid.view import view_config, view_defaults
 from redis import Redis
-import requests
+
+from cioc.core import constants as const
 
 # this app
-from cioc.core import validators, constants as const
-
+from cioc.core import validators
 from cioc.core.i18n import gettext as _
 from cioc.web.cic.viewbase import CicViewBase
 
@@ -153,7 +153,7 @@ def check_results(request, key_prefix):
         done = redis.get(f"{key_prefix}done")
 
         all_results = []
-        for i in range(0, 100):
+        for i in range(100):
             results = redis.lrange(f"{key_prefix}results", i, i + 99)
             if results is None:
                 break

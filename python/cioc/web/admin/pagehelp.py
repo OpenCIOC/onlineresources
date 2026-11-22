@@ -16,16 +16,18 @@
 
 
 # std library
-import os
 import logging
+import os
 import subprocess
 from datetime import datetime
 
 # 3rd party libs
 from pyramid.view import view_config
 
+from cioc.core.i18n import format_date
+
 # this app
-from cioc.core.i18n import gettext as _, format_date
+from cioc.core.i18n import gettext as _
 from cioc.core.utils import read_file
 from cioc.web.admin.viewbase import AdminViewBase
 
@@ -94,7 +96,7 @@ def get_help_content(request, strHelpFileName):
             e.args[0],
         )
         last_mod_date = "%s" % _("Unknown")
-    except OSError as e:
+    except OSError:
         log.exception("Error getting last change timestamp.")
         last_mod_date = "%s" % _("Unknown")
 

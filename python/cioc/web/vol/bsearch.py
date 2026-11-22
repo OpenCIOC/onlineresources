@@ -14,21 +14,22 @@
 #  limitations under the License.
 # =========================================================================================
 
-import os
 import itertools
+import os
 from functools import partial
 
 from markupsafe import Markup
-from pyramid.view import view_config
 from pyramid.decorator import reify
+from pyramid.view import view_config
 from webhelpers2.html import tags
 
-from cioc.core import template, i18n, volprofileuser, constants as const
-from cioc.web.vol.viewbase import VolViewBase
+from cioc.core import constants as const
+from cioc.core import i18n, template, volprofileuser
 from cioc.core.browselist import makeAlphaList, makeAlphaListItems
 from cioc.core.format import textToHTML
 from cioc.core.modelstate import convert_options
 from cioc.core.utils import read_file
+from cioc.web.vol.viewbase import VolViewBase
 
 _system_layout_dir = template._system_layout_dir
 encode_link_values = template.encode_link_values
@@ -411,7 +412,7 @@ class LayoutSearch:
             else "",
             "SPOTLIGHT_FEED": spotlight and spotlight.spotlight_content,
             "SPOTLIGHT_LINK": spotlight and spotlight.spotlight_details_link,
-            "LOGGED_IN": not not user,
+            "LOGGED_IN": bool(user),
             "MENU_MESSAGE": search_info.MenuMessage,
             "MENU_TITLE": _("Main Menu"),
             "NOT_LOGGED_IN": not user,
@@ -429,9 +430,7 @@ class LayoutSearch:
             "SEARCH_RIGHT_TITLE": search_info.SearchRightTitle,
             "SEARCH_RIGHT_GLYPH": search_info.SearchRightGlyph,
             "SEARCH_RIGHT_CONTENT": search_info.SearchRightMessage,
-            "SEARCH_MENU": not not (
-                search_info.MenuMessage or user or self.menu_items_custom
-            ),
+            "SEARCH_MENU": bool(search_info.MenuMessage or user or self.menu_items_custom),
             "SEARCH_MENU_ITEMS": search_menu_items,
             "SEARCH_PROMPT": (
                 search_info.SearchPromptOverride
@@ -457,7 +456,7 @@ class LayoutSearch:
             "BROWSE_ORGS_ENABLED": search_info.BSrchBrowseByOrg,
             "HAS_SEARCH_AREA": search_info.BSrchKeywords or vol_search_menu or browse,
             "SEARCH_FORM_START": kwargs["searchform_start"],
-            "HAS_KEYWORD_SEARCH": not not search_info.BSrchKeywords,
+            "HAS_KEYWORD_SEARCH": bool(search_info.BSrchKeywords),
             "KEYWORD_SEARCH_BOX": kwargs["searchform_keyword"],
             "KEYWORD_SEARCH_IN": kwargs["searchform_in_values"],
             "USE_VOL_PROFILES_VIEW": viewdata.UseProfilesView and not user,

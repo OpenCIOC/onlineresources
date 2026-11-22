@@ -20,12 +20,13 @@ import logging
 import xml.etree.ElementTree as ET
 
 # 3rd party
-from formencode import Schema, validators, Pipe
+from formencode import Pipe, Schema, validators
 from pyramid.view import view_config, view_defaults
 
-# this app
-from cioc.core import validators as ciocvalidators, syslanguage
+from cioc.core import syslanguage
 
+# this app
+from cioc.core import validators as ciocvalidators
 from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
 

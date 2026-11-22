@@ -15,8 +15,9 @@
 # =========================================================================================
 
 
-import cioc.core.config as config
 import os
+
+from cioc.core import config
 
 this_dir = os.path.dirname(__file__)
 config_1 = os.path.join(this_dir, "config.ini")

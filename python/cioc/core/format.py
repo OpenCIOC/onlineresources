@@ -18,14 +18,13 @@
 import re
 
 # 3rd party
-from markupsafe import escape, Markup
-
+from markupsafe import Markup, escape
 
 _lots_of_html = re.compile(
     r"(<br ?/?>)|(<p>)|(<a\s+href)|(<b>)|(<strong>)|(<i>)|(<em>)|(<li>)|(<img\s+)|(<table\s+)|(<table>)|(&nbsp;)|(&amp;)|(h[1-6]>)|(<span[\s>])|(<div[\s>])",
-    re.I,
+    re.IGNORECASE,
 )
-_html_line_breaks = re.compile(r"(<br ?\/?>)|(<p>)|(<li>)|(<table\s+)|(<table>)", re.I)
+_html_line_breaks = re.compile(r"(<br ?\/?>)|(<p>)|(<li>)|(<table\s+)|(<table>)", re.IGNORECASE)
 
 
 def textToHTML(strText):

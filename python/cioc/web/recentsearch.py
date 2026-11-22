@@ -26,9 +26,10 @@ log = logging.getLogger(__name__)
 from pyramid.view import view_config
 
 # CIOC Libraries
-from cioc.core import constants as const, i18n
-from cioc.core.viewbase import ViewBase
+from cioc.core import constants as const
+from cioc.core import i18n
 from cioc.core.rootfactories import BasicRootFactory
+from cioc.core.viewbase import ViewBase
 
 templateprefix = "cioc.web:templates/"
 

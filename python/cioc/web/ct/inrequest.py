@@ -16,16 +16,14 @@
 
 
 import logging
-
-
 import xml.etree.ElementTree as ET
 from io import BytesIO as StringIO
 
-from pyramid.view import view_config
 import requests
+from pyramid.view import view_config
 
-from cioc.core.i18n import gettext as _
 from cioc.core.clienttracker import has_been_launched
+from cioc.core.i18n import gettext as _
 from cioc.web.cic import viewbase
 
 log = logging.getLogger(__name__)
@@ -117,7 +115,7 @@ class InRequest(viewbase.CicViewBase):
         if yes is not None:
             ids.extend(x.text for x in yes.findall(CT + "id"))
             previous_ids.extend(
-                x.text for x in yes.findall("{0}previous-request/{0}id".format(CT))
+                x.text for x in yes.findall(f"{CT}previous-request/{CT}id")
             )
 
         retval = {"fail": False, "inrequest": yes is not None, "ids": ids}

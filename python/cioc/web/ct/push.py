@@ -16,21 +16,19 @@
 
 
 import logging
-
-
 import xml.etree.ElementTree as ET
 
 # import elementtree.ElementTree as ET
 from io import BytesIO as StringIO
 
-from pyramid.view import view_config
 import requests
-from formencode import validators, Any, Invalid
+from formencode import Any, Invalid, validators
+from pyramid.view import view_config
 
-from cioc.core.i18n import gettext as _
-from cioc.core.clienttracker import has_been_launched
-from cioc.web.cic import viewbase
 from cioc.core import validators as ciocvalidators
+from cioc.core.clienttracker import has_been_launched
+from cioc.core.i18n import gettext as _
+from cioc.web.cic import viewbase
 
 log = logging.getLogger(__name__)
 
@@ -75,7 +73,7 @@ class InRequest(viewbase.CicViewBase):
         validator = Any(validators=validator)
         try:
             idstring = validator.to_python(idstring)
-        except Invalid as e:
+        except Invalid:
             return {
                 "fail": True,
                 "errinfo": _("Error: The following is an invalid ID: %s", request)

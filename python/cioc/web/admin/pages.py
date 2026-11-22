@@ -17,13 +17,14 @@
 
 # std library
 import logging
-from wsgiref.validate import validator
 
 # 3rd party libs
 from pyramid.view import view_config, view_defaults
 
+from cioc.core import constants as const
+
 # this app
-from cioc.core import validators, constants as const
+from cioc.core import validators
 from cioc.core.i18n import gettext as _
 from cioc.web.admin.viewbase import AdminViewBase, get_domain
 

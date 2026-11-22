@@ -16,23 +16,24 @@
 
 
 # stdlib
-import zipfile
-import tempfile
-import os
-import unicodedata
 import logging
+import os
+import tempfile
+import unicodedata
+import zipfile
+
+from pyramid.exceptions import NotFound
 
 # 3rd party
-from pyramid.httpexceptions import HTTPUnauthorized, HTTPInternalServerError
+from pyramid.httpexceptions import HTTPInternalServerError, HTTPUnauthorized
 from pyramid.response import Response
-from pyramid.exceptions import NotFound
 from pyramid.view import view_config
 
 # this app
-from cioc.core import constants as const, viewbase, i18n
-from cioc.core.webobfiletool import FileIterator, FileIterable
+from cioc.core import constants as const
+from cioc.core import i18n, viewbase
 from cioc.core.rootfactories import BasicRootFactory
-
+from cioc.core.webobfiletool import FileIterable, FileIterator
 
 log = logging.getLogger(__name__)
 
@@ -179,11 +180,7 @@ class DownloadView(viewbase.ViewBase):
             res.app_iter = FileIterable(fullpath)
             res.content_length = os.path.getsize(fullpath)
             res.last_modified = os.path.getmtime(fullpath)
-            res.etag = "{}-{}-{}".format(
-                os.path.getmtime(fullpath),
-                os.path.getsize(fullpath),
-                hash(fullpath),
-            )
+            res.etag = f"{os.path.getmtime(fullpath)}-{os.path.getsize(fullpath)}-{hash(fullpath)}"
 
         res.headers["Content-Disposition"] = "attachment;filename=" + strip_accents(
             request.context.filename

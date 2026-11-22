@@ -14,37 +14,38 @@
 #  limitations under the License.
 # =========================================================================================
 
-import logging
 import itertools
-import tempfile
+import logging
 import os
+import tempfile
 from urllib.parse import urlencode
+from xml.etree import ElementTree as ET
 
 import pyodbc
-
-from xml.etree import ElementTree as ET
 from lxml import html
 from markupsafe import Markup
 from pyramid.view import view_config
 
 from cioc.core import (
-    i18n,
     constants as const,
-    validators,
-    searchlist,
+)
+from cioc.core import (
+    googlemaps,
+    i18n,
     recordowner,
     renderpdf,
-    googlemaps,
+    searchlist,
+    validators,
 )
-from cioc.web.cic.viewbase import CicViewBase
 from cioc.core.stat import insert_stat
+from cioc.web.cic.viewbase import CicViewBase
 
 gettext = i18n.gettext
 ngettext = i18n.ngettext
 log = logging.getLogger(__name__)
 
 BASE_SKIP_FIELDS = frozenset(
-    "RSN NUM RECORD_OWNER ORG_NUM DELETION_DATE MODIFIED_DATE UPDATE_DATE UPDATE_SCHEDULE".split()
+    ["RSN", "NUM", "RECORD_OWNER", "ORG_NUM", "DELETION_DATE", "MODIFIED_DATE", "UPDATE_DATE", "UPDATE_SCHEDULE"]
     + ["ORG_LEVEL_%d" % t for t in range(1, 6)]
 )
 
@@ -576,7 +577,7 @@ class CicDetails(CicViewBase):
                 num,
                 cic_view_type,
                 not request.viewdata.PrintMode,
-                not not user,
+                bool(user),
                 request.passvars.cached_url_vals or None,
                 request.pageinfo.PathToStart,
             )

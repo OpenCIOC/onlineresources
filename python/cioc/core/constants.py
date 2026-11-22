@@ -14,9 +14,8 @@
 #  limitations under the License.
 # =========================================================================================
 
-from collections import namedtuple
 import os
-import typing as t
+from collections import namedtuple
 
 CIOC_TASK_NOTIFY_EMAIL = os.environ.get(
     "CIOC_TASK_NOTIFY_EMAIL", "qw4afPcItA5KJ18NH4nV@cioc.ca"
@@ -33,7 +32,7 @@ DM_S_VOL = "VOL"
 DM_S_CCR = "CCR"
 DM_S_GBL = "GBL"
 
-_ = lambda x: x  # noqa
+_ = lambda x: x
 _DomainTuple = namedtuple("_DomainTuple", "id str label")
 DMT_GBL = _DomainTuple(id=DM_GLOBAL, str=DM_S_GBL, label=_("Global"))
 DMT_CIC = _DomainTuple(id=DM_CIC, str=DM_S_CIC, label=_("CIC"))
@@ -156,11 +155,11 @@ OB_CUSTOM = 6
 OB_REQUEST = 7
 OB_LOCATION = 8
 
-_app_path: t.Optional[str] = None
-_config_file: t.Optional[str] = None
-_app_name: t.Optional[str] = None
-session_lock_dir: t.Optional[str] = None
-cache_lock_dir: t.Optional[str] = None
+_app_path: str | None = None
+_config_file: str | None = None
+_app_name: str | None = None
+session_lock_dir: str | None = None
+cache_lock_dir: str | None = None
 
 
 def update_cache_values():
@@ -179,10 +178,10 @@ def update_cache_values():
 
         try:
             os.makedirs(session_lock_dir)
-        except os.error:
+        except OSError:
             pass
 
         try:
             os.makedirs(cache_lock_dir)
-        except os.error:
+        except OSError:
             pass

@@ -16,29 +16,28 @@
 
 
 # std lib
-import logging
-
-
-import xml.etree.ElementTree as ET
 import collections
-from operator import attrgetter
 import itertools
+import logging
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 from datetime import datetime
+from operator import attrgetter
 
 # 3rd party
-from formencode import Schema, validators, ForEach
+from formencode import ForEach, Schema, validators
 from formencode.variabledecode import variable_decode
 from pyramid.view import view_config, view_defaults
 
+from cioc.core import syslanguage
+
 # this app
-from cioc.core import validators as ciocvalidators, syslanguage
+from cioc.core import validators as ciocvalidators
 from cioc.core.bufferedzip import BufferedZipFile
+from cioc.core.i18n import gettext as _
 from cioc.core.utf8csv import write_csv_to_zip
 from cioc.core.webobfiletool import FileIterator
-
-from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
 
 templateprefix = "cioc.web.admin:templates/community/"
@@ -153,7 +152,7 @@ class Community(viewbase.AdminViewBase):
         if not user.SuperUserGlobal:
             self._security_failure()
 
-        is_alt_area = not not request.params.get("altarea")
+        is_alt_area = bool(request.params.get("altarea"))
 
         CM_ID = self._get_cmid()
         is_add = not CM_ID
@@ -331,7 +330,7 @@ class Community(viewbase.AdminViewBase):
 
         edit_values = self._get_edit_info(CM_ID, is_add)
         if is_add:
-            is_alt_area = not not request.params.get("altarea")
+            is_alt_area = bool(request.params.get("altarea"))
         else:
             is_alt_area = edit_values.community.AlternativeArea
 

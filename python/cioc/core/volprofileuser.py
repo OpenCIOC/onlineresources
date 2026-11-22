@@ -15,9 +15,9 @@
 # =========================================================================================
 
 
-from pyramid.decorator import reify
-
 import typing as t
+
+from pyramid.decorator import reify
 
 if t.TYPE_CHECKING:
     from functools import cached_property as reify

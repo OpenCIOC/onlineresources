@@ -16,27 +16,27 @@
 
 
 import logging
-
-
 import xml.etree.ElementTree as ET
 
-from formencode import schema, Schema, validators, foreach, variabledecode, Any
-from pyramid.view import view_config
+from formencode import Any, Schema, foreach, schema, validators, variabledecode
 from pyramid.decorator import reify
+from pyramid.view import view_config
 
 from cioc.core import (
-    validators as ciocvalidators,
     constants as const,
-    syslanguage,
-    rootfactories,
 )
-from cioc.core.viewbase import init_page_info, error_page, security_failure
-
+from cioc.core import (
+    rootfactories,
+    syslanguage,
+)
+from cioc.core import (
+    validators as ciocvalidators,
+)
 from cioc.core.i18n import gettext as _
+from cioc.core.viewbase import error_page, init_page_info, security_failure
 from cioc.web.admin import viewbase
 
-
-from .checklist_model import checklists, ChkExtraChecklist, ChkExtraDropDown
+from .checklist_model import ChkExtraChecklist, ChkExtraDropDown, checklists
 
 log = logging.getLogger(__name__)
 templateprefix = "cioc.web.admin:templates/checklists/"
@@ -339,26 +339,22 @@ class Checklists(viewbase.AdminViewBase):
 
         if model_state.validate():
             extra_delete_condition = chk_type.ExtraHideDeleteCondition or ""
-            sql = """
+            sql = f"""
                     DECLARE @MemberID int
                     SET @MemberID = ?
 
-                    MERGE INTO {Table}_InactiveByMember chk
-                    USING (SELECT DISTINCT ItemID AS {ID} FROM
+                    MERGE INTO {chk_type.Table}_InactiveByMember chk
+                    USING (SELECT DISTINCT ItemID AS {chk_type.ID} FROM
                             dbo.fn_GBL_ParseIntIDList(?, ',') nt
-                            INNER JOIN {Table} c
-                                ON c.{ID}=nt.ItemID AND c.MemberID IS NULL) nt
-                    ON nt.{ID}=chk.{ID} AND chk.MemberID=@MemberID
+                            INNER JOIN {chk_type.Table} c
+                                ON c.{chk_type.ID}=nt.ItemID AND c.MemberID IS NULL) nt
+                    ON nt.{chk_type.ID}=chk.{chk_type.ID} AND chk.MemberID=@MemberID
                     WHEN NOT MATCHED BY TARGET THEN
-                        INSERT ({ID}, MemberID) VALUES (nt.{ID}, @MemberID)
-                    WHEN NOT MATCHED BY SOURCE AND chk.MemberID=@MemberID{ExtraDeleteCondition} THEN
+                        INSERT ({chk_type.ID}, MemberID) VALUES (nt.{chk_type.ID}, @MemberID)
+                    WHEN NOT MATCHED BY SOURCE AND chk.MemberID=@MemberID{extra_delete_condition} THEN
                         DELETE
                         ;
-                    """.format(
-                Table=chk_type.Table,
-                ID=chk_type.ID,
-                ExtraDeleteCondition=extra_delete_condition,
-            )
+                    """
 
             with request.connmgr.get_connection("admin") as conn:
                 conn.execute(
@@ -438,9 +434,7 @@ class Checklists(viewbase.AdminViewBase):
         SuperUserGlobal = self._check_security(chk_type, chk_type.Shared == "full")
 
         all_values = not self.request.dboptions.OtherMembersActive
-        shared_values = not not (
-            all_values or not self.request.matched_route.name.endswith("_local")
-        )
+        shared_values = bool(all_values or not self.request.matched_route.name.endswith("_local"))
 
         if shared_values and not SuperUserGlobal:
             self._security_failure()
@@ -494,9 +488,7 @@ class Checklists(viewbase.AdminViewBase):
 
         chk_type = self.request.context.chk_type
         all_values = not self.request.dboptions.OtherMembersActive
-        shared_values = not not (
-            all_values or not self.request.matched_route.name.endswith("_local")
-        )
+        shared_values = bool(all_values or not self.request.matched_route.name.endswith("_local"))
         SuperUserGlobal = self._check_security(
             chk_type, chk_type.Shared == "full" or shared_values
         )
@@ -710,23 +702,20 @@ class Checklists(viewbase.AdminViewBase):
         ID = model_state.form.data["ID"]
         # shared = model_state.value('state')=='shared'
 
-        sql = """
+        sql = f"""
             DECLARE @OldMemberID int, @MemberID int, @ChkID int
 
             SET @MemberID=?
             SET @ChkID=?
 
-            SELECT @OldMemberID=MemberID FROM {Table} WHERE {ID}=@ChkID
+            SELECT @OldMemberID=MemberID FROM {chk_type.Table} WHERE {chk_type.ID}=@ChkID
 
-            UPDATE {Table} SET MODIFIED_BY=?, MODIFIED_DATE=GETDATE(), MemberID=NULL WHERE {ID}=@ChkID
+            UPDATE {chk_type.Table} SET MODIFIED_BY=?, MODIFIED_DATE=GETDATE(), MemberID=NULL WHERE {chk_type.ID}=@ChkID
 
-            INSERT INTO {Table}_InactiveByMember ({ID}, MemberID)
+            INSERT INTO {chk_type.Table}_InactiveByMember ({chk_type.ID}, MemberID)
             SELECT @ChkID, MemberID FROM STP_Member m WHERE MemberID NOT IN (ISNULL(@OldMemberID, 0), @MemberID)
-                AND NOT EXISTS(SELECT * FROM {Table}_InactiveByMember  WHERE {ID}=@ChkID AND MemberID=m.MemberID)
-        """.format(
-            Table=chk_type.Table,
-            ID=chk_type.ID,
-        )
+                AND NOT EXISTS(SELECT * FROM {chk_type.Table}_InactiveByMember  WHERE {chk_type.ID}=@ChkID AND MemberID=m.MemberID)
+        """
 
         with request.connmgr.get_connection("admin") as conn:
             conn.execute(sql, [request.dboptions.MemberID, ID, request.user.Mod])

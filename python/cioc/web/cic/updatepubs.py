@@ -15,17 +15,16 @@
 # =========================================================================================
 
 
-import logging
-
-
-import xml.etree.ElementTree as ET
 import collections
+import logging
+import xml.etree.ElementTree as ET
 
-from formencode import Schema, validators, ForEach, All
+from formencode import All, ForEach, Schema, validators
 from pyramid.view import view_config, view_defaults
 
-from cioc.core import validators as ciocvalidators, constants as const, syslanguage
-
+from cioc.core import constants as const
+from cioc.core import syslanguage
+from cioc.core import validators as ciocvalidators
 from cioc.core.i18n import gettext as _
 from cioc.web.cic.viewbase import CicViewBase
 
@@ -102,7 +101,7 @@ class UpdatePubs(CicViewBase):
             # valid. Save changes and redirect
 
             form_data = model_state.form.data
-            args = [BTPBID, user.Mod, not not form_data.get("DeleteFeedback")]
+            args = [BTPBID, user.Mod, bool(form_data.get("DeleteFeedback"))]
 
             root = ET.Element("DESCS")
 

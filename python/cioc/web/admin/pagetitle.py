@@ -15,17 +15,14 @@
 # =========================================================================================
 
 
-import logging
-
-
-import xml.etree.ElementTree as ET
 import collections
+import logging
+import xml.etree.ElementTree as ET
 
 from formencode import Schema
 from pyramid.view import view_config, view_defaults
 
 from cioc.core import validators as ciocvalidators
-
 from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
 

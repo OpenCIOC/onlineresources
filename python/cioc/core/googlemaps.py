@@ -23,10 +23,7 @@ def hasGoogleMapsAPI(request):
     if area_str == "GBL":
         area_str = "CIC"
     domain_info = request.dboptions.domain_info
-    return not not (
-        domain_info["GoogleMapsClientID" + area_str]
-        or domain_info["GoogleMapsAPIKey" + area_str]
-    )
+    return bool(domain_info["GoogleMapsClientID" + area_str] or domain_info["GoogleMapsAPIKey" + area_str])
 
 
 def getGoogleMapsKeyArg(request):

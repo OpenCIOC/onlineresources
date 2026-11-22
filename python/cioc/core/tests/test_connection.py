@@ -15,13 +15,10 @@
 # =========================================================================================
 
 import os
-
-
 from unittest import mock
 
-
-from cioc.core import connection, syslanguage, config, constants as const
-
+from cioc.core import connection, syslanguage
+from cioc.core import constants as const
 
 app_path = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 app_name = os.path.split(app_path)[1]

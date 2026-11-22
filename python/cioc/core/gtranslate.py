@@ -14,8 +14,9 @@
 #  limitations under the License.
 # =========================================================================================
 
-from cioc.core.i18n import gettext
 from markupsafe import Markup
+
+from cioc.core.i18n import gettext
 
 # from cioc.core.i18n import gettext as _
 

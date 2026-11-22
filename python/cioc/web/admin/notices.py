@@ -20,14 +20,15 @@ import logging
 from collections import namedtuple
 
 # import xml.etree.cElementTree as ET
-
 # 3rd party
 from pyramid.view import view_config, view_defaults
+
+from cioc.core import constants as const
+from cioc.core import validators
 
 # this app
 from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
-from cioc.core import constants as const, validators
 
 log = logging.getLogger(__name__)
 

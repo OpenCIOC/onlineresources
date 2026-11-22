@@ -19,30 +19,31 @@
 import decimal
 import logging
 import re
+from datetime import date, datetime
 from itertools import chain
-from datetime import datetime, date
+
+import babel
+import isodate
 
 # 3rd party
-from formencode import Schema, validators, All, Pipe, schema, Invalid, ForEach
+from formencode import All, ForEach, Invalid, Pipe, Schema, schema, validators
 from formencode.validators import (
-    Int,
     Bool,
-    StringBool,
-    Set,
-    NoDefault,
     DictConverter,
+    FancyValidator,
     FieldStorageUploadConverter,
+    Int,
+    NoDefault,
     OneOf,
     Regex,
-    FancyValidator,
+    Set,
+    StringBool,
 )
-import isodate
-import babel
+
+import cioc.core.constants as const
 
 # this app
-import cioc.core.syslanguage as syslanguage
-import cioc.core.constants as const
-import cioc.core.i18n as i18n
+from cioc.core import i18n, syslanguage
 
 log = logging.getLogger(__name__)
 
@@ -126,14 +127,14 @@ class Url(validators.Regex):
 
 
 uuidre_str = "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
-uuidre = re.compile(uuidre_str, re.I)
+uuidre = re.compile(uuidre_str, re.IGNORECASE)
 
 
 class UUIDValidator(validators.Regex):
     strip = True
     regex = uuidre
     messages = {"invalid": _("Invalid UUID")}
-    regexOps = (re.I,)
+    regexOps = (re.IGNORECASE,)
 
 
 code_validator_re = "^[-A-Z0-9]{,20}$"
@@ -171,7 +172,7 @@ class URLWithProto(validators.URL):
         (?P<path>/[a-z0-9\-\._~:/\?#\[\]@!%\$&\'\(\)\*\+,;=]*)?
         $
     """,
-        re.I | re.VERBOSE,
+        re.IGNORECASE | re.VERBOSE,
     )
 
     def _to_python(self, value, state):
@@ -294,7 +295,7 @@ class EmailListRegexValidator(validators.Regex):
 
 class SlugValidator(validators.Regex):
     strip = True
-    regex = re.compile(r"[a-z0-9][-_a-z0-9]{0,49}", re.I)
+    regex = re.compile(r"[a-z0-9][-_a-z0-9]{0,49}", re.IGNORECASE)
 
     messages = {
         "invalid": _("Invalid Slug: Only letters, numbers and dashes are allowed")

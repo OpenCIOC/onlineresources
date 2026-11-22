@@ -15,8 +15,8 @@
 # =========================================================================================
 
 
-from collections import deque
 from binascii import crc32
+from collections import deque
 
 
 class RecentSearches:
@@ -89,7 +89,7 @@ class RecentSearches:
         return f"{self.__class__.__name__}: {self.items}"
 
     def __nonzero__(self):
-        return not not self.items
+        return bool(self.items)
 
     __bool__ = __nonzero__
 

@@ -18,14 +18,13 @@
 # stdlib
 import logging
 from collections import OrderedDict
-
 from xml.etree import ElementTree as ET
 
 # 3rd party
 from pyramid.httpexceptions import (
-    HTTPUnauthorized,
     HTTPInternalServerError,
     HTTPNotFound,
+    HTTPUnauthorized,
 )
 from pyramid.view import view_config
 

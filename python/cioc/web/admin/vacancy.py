@@ -16,24 +16,23 @@
 
 
 # std lib
-import logging
-
-
-from operator import attrgetter
 import itertools
+import logging
 import tempfile
 import zipfile
 from datetime import datetime
+from operator import attrgetter
 
 # 3rd party
 from pyramid.view import view_config, view_defaults
 
+from cioc.core.bufferedzip import BufferedZipFile
+
 # this app
 from cioc.core.i18n import gettext as _
-from cioc.web.admin import viewbase
-from cioc.core.bufferedzip import BufferedZipFile
 from cioc.core.utf8csv import write_csv_to_zip
 from cioc.core.webobfiletool import FileIterator
+from cioc.web.admin import viewbase
 
 log = logging.getLogger(__name__)
 templateprefix = "cioc.web.admin:templates/vacancy/"

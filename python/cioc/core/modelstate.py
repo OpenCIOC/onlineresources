@@ -16,26 +16,27 @@
 
 
 # stdlib
-import re
 import logging
+import re
 
-# 3rd party
-from webhelpers2.html import tags
-from webhelpers2.html.tags import Option, OptGroup
-from webhelpers2.html.builder import HTML, literal
 from markupsafe import Markup
-
 from pyramid_simpleform import Form, State
 from pyramid_simpleform.renderers import FormRenderer
 
+# 3rd party
+from webhelpers2.html import tags
+from webhelpers2.html.builder import HTML, literal
+from webhelpers2.html.tags import OptGroup, Option
+
+import cioc.core.constants as const
+
 # this app
 from cioc.core.i18n import (
-    gettext,
-    format_date,
     TranslationString,
     TranslationStringFactory,
+    format_date,
+    gettext,
 )
-import cioc.core.constants as const
 
 log = logging.getLogger(__name__)
 
@@ -138,7 +139,7 @@ class CiocFormRenderer(FormRenderer):
 
     def checkbox(self, name, value="1", checked=False, label=None, id=None, **attrs):
         try:
-            checked = not not traverse_object_for_value(self.form.data, name)
+            checked = bool(traverse_object_for_value(self.form.data, name))
         except (KeyError, AttributeError):
             pass
 
@@ -351,7 +352,7 @@ class ModelState:
     def schema(self):
         return self.form.schema
 
-    @schema.setter  # NOQA
+    @schema.setter
     def schema(self, value):
         if self.form.schema:
             raise RuntimeError("schema property has already been set")
@@ -361,7 +362,7 @@ class ModelState:
     def validators(self):
         return self.form.validators
 
-    @validators.setter  # NOQA
+    @validators.setter
     def validators(self, value):
         if self.form.validators:
             raise RuntimeError("validators property has alread been set")
@@ -372,7 +373,7 @@ class ModelState:
     def method(self):
         return self.form.method
 
-    @method.setter  # NOQA
+    @method.setter
     def method(self, value):
         self.form.method = value
 
@@ -380,7 +381,7 @@ class ModelState:
     def defaults(self):
         return self._defaults
 
-    @defaults.setter  # NOQA
+    @defaults.setter
     def defaults(self, value):
         if self._defaults:
             raise RuntimeError("defaults property has already been set")

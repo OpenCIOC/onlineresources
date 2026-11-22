@@ -15,21 +15,19 @@
 # =========================================================================================
 
 
-import zipfile
-import tempfile
 import logging
-
-from pyramid.response import Response
-from pyramid.httpexceptions import HTTPUnauthorized, HTTPInternalServerError
-from pyramid.view import view_config
-
-from cioc.core import i18n
-from cioc.core.webobfiletool import FileIterator
-from cioc.web.cic import viewbase
+import tempfile
+import zipfile
 
 from formencode import Schema, validators
+from pyramid.httpexceptions import HTTPInternalServerError, HTTPUnauthorized
+from pyramid.response import Response
+from pyramid.view import view_config
+
+from cioc.core import i18n, modelstate
 from cioc.core import validators as ciocvalidators
-from cioc.core import modelstate
+from cioc.core.webobfiletool import FileIterator
+from cioc.web.cic import viewbase
 
 log = logging.getLogger(__name__)
 
@@ -64,7 +62,7 @@ class O211ExportOptionsSchema(Schema):
     if_key_missing = None
 
     feed = validators.OneOf(
-        "recordids taxonomy community".split(), if_empty=None, strip=True
+        ["recordids", "taxonomy", "community"], if_empty=None, strip=True
     )
     date = ciocvalidators.ISODateConverter(if_empty=None)
 

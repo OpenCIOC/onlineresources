@@ -23,13 +23,14 @@ log = logging.getLogger(__name__)
 # Python Libraries
 
 # 3rd Party Libraries
+from formencode import ForEach, Schema, validators
+from markupsafe import Markup
 from pyramid.httpexceptions import HTTPNotFound
 from pyramid.view import view_config, view_defaults
-from markupsafe import Markup
-from formencode import validators, ForEach, Schema
 
 # CIOC Libraries
-from cioc.core import i18n, validators as ciocvalidators
+from cioc.core import i18n
+from cioc.core import validators as ciocvalidators
 from cioc.web.cic.viewbase import CicViewBase
 
 templateprefix = "cioc.web.cic:templates/topicsearch/"

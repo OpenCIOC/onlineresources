@@ -15,17 +15,16 @@
 # =========================================================================================
 
 
-import logging
-
-
 import collections
+import logging
 import xml.etree.ElementTree as ET
 
-from formencode import Schema, validators, ForEach, All
+from formencode import All, ForEach, Schema, validators
 from pyramid.view import view_config, view_defaults
 
-from cioc.core import validators as ciocvalidators, constants as const, syslanguage
-
+from cioc.core import constants as const
+from cioc.core import syslanguage
+from cioc.core import validators as ciocvalidators
 from cioc.core.i18n import gettext as _
 from cioc.core.listformat import format_list, format_pub_list
 from cioc.web.admin import viewbase
@@ -577,17 +576,14 @@ class View(viewbase.AdminViewBase):
             argnames = ", ".join(k.join(("@", "=?")) for k in argnames)
 
             with request.connmgr.get_connection("admin") as conn:
-                sql = """
+                sql = f"""
                 DECLARE @ErrMsg as nvarchar(500),
                 @RC as int
 
-                EXECUTE @RC = dbo.sp_{}_View_u ?, ?, ?, ?, {}, @ErrMsg=@ErrMsg OUTPUT
+                EXECUTE @RC = dbo.sp_{domain.str}_View_u ?, ?, ?, ?, {argnames}, @ErrMsg=@ErrMsg OUTPUT
 
                 SELECT @RC as [Return], @ErrMsg AS ErrMsg
-                """.format(
-                    domain.str,
-                    argnames,
-                )
+                """
 
                 cursor = conn.execute(sql, *args)
                 result = cursor.fetchone()
@@ -1358,7 +1354,7 @@ class View(viewbase.AdminViewBase):
             self._security_failure()
 
         ViewType, TopicSearchID = self._get_topicsearch_id()
-        is_edit = not not TopicSearchID
+        is_edit = bool(TopicSearchID)
 
         if request.POST.get("Delete"):
             if not is_edit:
@@ -1498,7 +1494,7 @@ class View(viewbase.AdminViewBase):
     def _get_topic_search_edit_info(self, ViewType, TopicSearchID):
         request = self.request
         user = request.user
-        is_edit = not not TopicSearchID
+        is_edit = bool(TopicSearchID)
 
         publications = []
         topic_search = None

@@ -16,23 +16,24 @@
 
 
 # stdlib
+import collections
 import logging
-
+import xml.etree.ElementTree as ET
 from itertools import groupby
 from operator import attrgetter
-import xml.etree.ElementTree as ET
-import collections
+
+from formencode import All, ForEach, Schema
+from formencode.variabledecode import variable_decode
+from markupsafe import Markup
 
 # 3rd party
-from markupsafe import escape_silent as escape, Markup
-
-from formencode import Schema, ForEach, All
-from formencode.variabledecode import variable_decode
+from markupsafe import escape_silent as escape
 from pyramid.view import view_config, view_defaults
 
-# thisapp
-from cioc.core import validators, constants as const
+from cioc.core import constants as const
 
+# thisapp
+from cioc.core import validators
 from cioc.core.i18n import gettext as _
 from cioc.web.cic.viewbase import CicViewBase
 
@@ -172,7 +173,7 @@ class GeneralHeading(CicViewBase):
         model_state = request.model_state
         model_state.form.variable_decode = True
 
-        tax_heading = not not request.params.get("TaxonomyHeading")
+        tax_heading = bool(request.params.get("TaxonomyHeading"))
 
         if tax_heading:
             model_state.schema = GeneralHeadingTaxonomySchema()

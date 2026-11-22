@@ -14,19 +14,17 @@
 #  limitations under the License.
 # =========================================================================================
 
+import logging
+import xml.etree.ElementTree as ET
 from collections import namedtuple
 from operator import itemgetter
-import xml.etree.ElementTree as ET
 
-from formencode import Schema, ForEach, variabledecode
+from formencode import ForEach, Schema, variabledecode
 from pyramid.view import view_config
 
 from cioc.core import validators as ciocvalidators
-
 from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
-
-import logging
 
 log = logging.getLogger(__name__)
 

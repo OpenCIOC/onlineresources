@@ -14,14 +14,15 @@
 #  limitations under the License.
 # =========================================================================================
 
-import pyodbc
 import typing as t
+
+import pyodbc
 
 import cioc.core.constants as const
 
 if t.TYPE_CHECKING:
-    from .syslanguage import SystemLanguage
     from .pageinfo import PageInfo
+    from .syslanguage import SystemLanguage
 
 PERMISSION_ADMIN = "admin"
 PERMISSION_CIC = "cic"
@@ -77,7 +78,7 @@ class ConnectionManager:
         return ";".join([settings, self.get_connection_string_base(perm)])
 
     def get_connection(
-        self, perm: t.Optional[PermType] = None, language: t.Optional[str] = None
+        self, perm: PermType | None = None, language: str | None = None
     ) -> pyodbc.Connection:
         if not language:
             language = self.request.language.LanguageAlias

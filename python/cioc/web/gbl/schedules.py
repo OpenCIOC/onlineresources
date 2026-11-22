@@ -15,15 +15,13 @@
 # =========================================================================================
 
 import logging
+from datetime import date
 
 from pyramid.view import view_config
-from pyramid.exceptions import NotFound
 
 from cioc.core import viewbase
-from cioc.core.i18n import gettext as _
 from cioc.core.i18n import get_locale
-
-from datetime import date
+from cioc.core.i18n import gettext as _
 
 template = "cioc.web.gbl:templates/schedules.mak"
 log = logging.getLogger(__name__)
@@ -52,9 +50,7 @@ class SchedulesBase(viewbase.ViewBase):
         for month in ["Month1", "Month2", "Month3"]:
             month_results = [x for x in results if getattr(x, month) is not None]
             month_results.sort(key=lambda x: getattr(x, month))
-            month_display = "{} {}".format(
-                month_names[current_month.month], current_month.year
-            )
+            month_display = f"{month_names[current_month.month]} {current_month.year}"
             months.append((month_display, month_results))
             next_month = current_month.month + 1
             next_year = current_month.year

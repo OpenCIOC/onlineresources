@@ -15,10 +15,10 @@
 # =========================================================================================
 
 
+import logging
+
 import cioc.core.constants as const
 from cioc.core.i18n import gettext as _
-
-import logging
 
 log = logging.getLogger(__name__)
 
@@ -75,8 +75,7 @@ class PageInfo:
 
         self.RootPath = app_url
         self.application_path = request.application_url[len(request.host_url) :]
-        if self.application_path.endswith("/"):
-            self.application_path = self.application_path[:-1]
+        self.application_path = self.application_path.removesuffix("/")
 
     def fetch(self):
         if self._fetched:

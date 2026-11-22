@@ -14,14 +14,14 @@
 #  limitations under the License.
 # =========================================================================================
 
-import json
 import functools
+import json
 
 from pyramid_session_redis import RedisSessionFactory
 from pyramid_session_redis.util import prefixed_id
-from cioc.core.cache import EnhancedJSONEncoder, EnhancedJSONDecoder
 
 from cioc.core import constants as const
+from cioc.core.cache import EnhancedJSONDecoder, EnhancedJSONEncoder
 
 _session_factory = None
 _last_config_change = None

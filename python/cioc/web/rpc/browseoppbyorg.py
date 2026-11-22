@@ -20,7 +20,7 @@ import logging
 from collections import OrderedDict
 
 # 3rd party
-from pyramid.httpexceptions import HTTPUnauthorized, HTTPInternalServerError
+from pyramid.httpexceptions import HTTPInternalServerError, HTTPUnauthorized
 from pyramid.view import view_config
 
 # this app

@@ -17,16 +17,14 @@
 
 # stdlib
 import logging
-
 import xml.etree.ElementTree as ET
 
 # 3rd party
-from formencode import Schema, validators, ForEach, All, variabledecode
+from formencode import All, ForEach, Schema, validators, variabledecode
 from pyramid.view import view_config, view_defaults
 
 # this app
 from cioc.core import validators as ciocvalidators
-
 from cioc.core.i18n import gettext as _
 from cioc.web.admin.viewbase import AdminViewBase
 

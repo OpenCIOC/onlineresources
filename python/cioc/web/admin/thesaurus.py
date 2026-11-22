@@ -17,17 +17,17 @@
 
 # stdlib
 import logging
-
 import xml.etree.ElementTree as ET
+
+from formencode import All, ForEach, Schema
 
 # third party
 from pyramid.view import view_config, view_defaults
-from formencode import ForEach, Schema, All
 
-from cioc.core import validators, rootfactories, constants as const
-
+from cioc.core import constants as const
+from cioc.core import rootfactories, validators
 from cioc.core.i18n import gettext as _
-from cioc.core.viewbase import security_failure, init_page_info, error_page
+from cioc.core.viewbase import error_page, init_page_info, security_failure
 from cioc.web.admin.viewbase import AdminViewBase
 
 log = logging.getLogger(__name__)
@@ -207,7 +207,7 @@ class Thesaurus(AdminViewBase):
             kwargs = base_fields
 
             if not is_add and user.cic.SuperUserGlobal:
-                args.append(not not form_data.get("MakeShared"))
+                args.append(bool(form_data.get("MakeShared")))
                 kwargs.append("MakeShared")
 
             if (
@@ -244,21 +244,17 @@ class Thesaurus(AdminViewBase):
             log.debug("args: %s", args)
 
             with request.connmgr.get_connection("admin") as conn:
-                sql = """
+                sql = f"""
                 DECLARE @ErrMsg as nvarchar(500),
                 @RC as int,
                 @SubjID as int
 
                 SET @SubjID = ?
 
-                EXECUTE @RC = dbo.sp_THS_Subject_u{} @SubjID {}, ?, ?, {}, @ErrMsg=@ErrMsg OUTPUT
+                EXECUTE @RC = dbo.sp_THS_Subject_u{stored_proc_variant} @SubjID {subj_id_output}, ?, ?, {kwargstr}, @ErrMsg=@ErrMsg OUTPUT
 
                 SELECT @RC as [Return], @ErrMsg AS ErrMsg, @SubjID as SubjID
-                """.format(
-                    stored_proc_variant,
-                    subj_id_output,
-                    kwargstr,
-                )
+                """
 
                 log.debug("sql: %s", sql)
 

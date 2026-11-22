@@ -17,12 +17,11 @@
 
 import codecs
 
+import isodate
+import lxml.etree as ET
+from pyramid.httpexceptions import HTTPInternalServerError, HTTPUnauthorized
 from pyramid.response import Response
 from pyramid.view import view_config
-from pyramid.httpexceptions import HTTPUnauthorized, HTTPInternalServerError
-
-import lxml.etree as ET
-import isodate
 
 from cioc.core import i18n
 

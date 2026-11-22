@@ -14,10 +14,11 @@
 #  limitations under the License.
 # =========================================================================================
 
+import logging.handlers
 import os
 import stat
 import time
-import logging.handlers
+
 from . import constants as const
 
 _app_name = None

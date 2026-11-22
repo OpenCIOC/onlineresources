@@ -17,19 +17,17 @@
 
 # stdlib
 import logging
-
 from uuid import uuid4
 
 # 3rd party
-from formencode import Schema, ForEach, All
-from formencode.variabledecode import variable_decode
 from pyramid.view import view_config, view_defaults
 
-# thisapp
-from cioc.core import validators, constants as const, security
-from cioc.core.rootfactories import BasicRootFactory
+from cioc.core import constants as const
 
+# thisapp
+from cioc.core import security, validators
 from cioc.core.i18n import gettext as _
+from cioc.core.rootfactories import BasicRootFactory
 from cioc.core.viewbase import error_page
 from cioc.web.admin.viewbase import AdminViewBase
 

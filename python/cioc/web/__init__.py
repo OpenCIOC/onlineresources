@@ -18,16 +18,14 @@ import datetime
 from decimal import Decimal
 
 from pyramid.config import Configurator
-from pyramid.httpexceptions import HTTPFound
+from pyramid.exceptions import URLDecodeError
+from pyramid.httpexceptions import HTTPBadRequest, HTTPFound, HTTPNotFound
 from pyramid.renderers import JSON
 from pyramid.settings import asbool
-
-from pyramid.httpexceptions import HTTPNotFound, HTTPBadRequest
-from pyramid.exceptions import URLDecodeError
 from pyramid.view import view_config
 
-from cioc.core import constants as const
 import cioc.core.viewbase
+from cioc.core import constants as const
 from cioc.core.i18n import gettext as _
 
 

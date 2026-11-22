@@ -17,15 +17,14 @@
 
 import logging
 
-
-from pyramid.view import view_config, view_defaults
 from formencode import Invalid
 from markupsafe import Markup
+from pyramid.view import view_config, view_defaults
 
-from cioc.web.cic import viewbase
 from cioc.core import validators as ciocvalidators
 from cioc.core.i18n import gettext as _
 from cioc.core.vacancyscript import make_history_table
+from cioc.web.cic import viewbase
 
 log = logging.getLogger(__name__)
 

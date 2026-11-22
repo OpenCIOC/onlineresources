@@ -16,14 +16,16 @@
 
 
 # std lib
+import base64
 import binascii
 import copy
 import hashlib
 import re
+import typing as t
 from datetime import datetime
 from functools import partial
-from random import SystemRandom as StrongRandom
 from os import urandom as get_random_bytes
+from random import SystemRandom as StrongRandom
 
 # 3rd party
 import bleach
@@ -34,11 +36,8 @@ from pyramid.decorator import reify
 
 # this app
 import cioc.core.constants as const
-from cioc.core.i18n import gettext, format_datetime
-from cioc.core.email import send_email, format_message
-import base64
-
-import typing as t
+from cioc.core.email import format_message, send_email
+from cioc.core.i18n import format_datetime, gettext
 
 if t.TYPE_CHECKING:
     from functools import cached_property as reify
@@ -148,12 +147,12 @@ class UserType:
 
     def _get(self, key):
         user_type = self.user_type
-        TechAdmin = (not not self.user.TechAdmin) if self.user else False
+        TechAdmin = (bool(self.user.TechAdmin)) if self.user else False
         SuperUserGlobal = (
-            (not not user_type.SuperUserGlobal or TechAdmin) if user_type else False
+            (bool(user_type.SuperUserGlobal) or TechAdmin) if user_type else False
         )
         SuperUser = (
-            (not not user_type.SuperUser or SuperUserGlobal) if user_type else False
+            (bool(user_type.SuperUser) or SuperUserGlobal) if user_type else False
         )
 
         if key == "TechAdmin":
@@ -171,7 +170,7 @@ class UserType:
         val = getattr(user_type, key, None) if user_type else None
 
         if key == "ImportPermission":
-            return SuperUser or not not val
+            return SuperUser or bool(val)
 
         if key in ("CanEditRecord", "CanUpdatePubs", "CanIndexTaxonomy"):
             return const.UPDATE_ALL if SuperUser else (val or const.UPDATE_NONE)
@@ -183,18 +182,18 @@ class UserType:
             return const.EXPORT_ALL if SuperUser else (val or const.EXPORT_NONE)
 
         if key.startswith("Can") or key == "SuppressNotifyEmail":
-            return not not (val or SuperUser)
+            return bool(val or SuperUser)
 
         if key == "LimitedView":
-            return not not (getattr(user_type, "PB_ID", None) and val)
+            return bool(getattr(user_type, "PB_ID", None) and val)
 
         if key == "FeedbackAlert":
-            return not not (val or SuperUser)
+            return bool(val or SuperUser)
 
         if key in non_bool_user_values:
             return val
 
-        return not not val
+        return bool(val)
 
     @reify
     def ExternalAPIs(self):

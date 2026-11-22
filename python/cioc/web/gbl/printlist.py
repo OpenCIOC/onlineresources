@@ -22,18 +22,17 @@ import shutil
 import subprocess
 import sys
 import tempfile
-
 from collections import defaultdict
 from functools import partial
 from operator import attrgetter
 
 log = logging.getLogger(__name__)
 
-from pyramid.view import view_config
-from pyramid.renderers import render, render_to_response
 from textwrap import dedent
 
 from markupsafe import Markup
+from pyramid.renderers import render, render_to_response
+from pyramid.view import view_config
 
 try:
     os.environ["PATH"] = r"c:\msys64\mingw64\bin;" + os.environ["PATH"]
@@ -45,11 +44,12 @@ except Exception:
     )
     HTML = FontConfiguration = None
 
-from cioc.core import listformat, viewbase, template, validators, constants as const
-from cioc.core.i18n import gettext as _
+from cioc.core import constants as const
+from cioc.core import listformat, template, validators, viewbase
 from cioc.core.format import textToHTML
-from cioc.core.webobfiletool import FileIterator
+from cioc.core.i18n import gettext as _
 from cioc.core.security import sanitize_html_description
+from cioc.core.webobfiletool import FileIterator
 
 default_template = "cioc.web.gbl:templates/printlist/index.mak"
 
@@ -287,7 +287,7 @@ class PrintListBase(viewbase.ViewBase):
         if not model_state.value("Picked"):
             with request.connmgr.get_connection("admin") as conn:
                 cursor = conn.execute(
-                    f"EXEC dbo.sp_GBL_PrintProfile_Msg_s ?, ?, ?",
+                    "EXEC dbo.sp_GBL_PrintProfile_Msg_s ?, ?, ?",
                     profile_id,
                     request.viewdata.dom.ViewType,
                     request.pageinfo.DbArea,

@@ -17,20 +17,18 @@
 
 # stdlib
 import logging
-
-
 import xml.etree.ElementTree as ET
 
 # 3rd party
-from formencode import Schema, foreach, variabledecode, Any
-from pyramid.view import view_config, view_defaults
+from formencode import Any, Schema, foreach, variabledecode
 from pyramid.decorator import reify
+from pyramid.view import view_config, view_defaults
 
 # this app
-from cioc.core import constants as const, validators, syslanguage, rootfactories
-from cioc.core.viewbase import init_page_info, error_page
-
+from cioc.core import constants as const
+from cioc.core import rootfactories, syslanguage, validators
 from cioc.core.i18n import gettext as _
+from cioc.core.viewbase import error_page, init_page_info
 from cioc.web.admin import viewbase
 
 log = logging.getLogger(__name__)

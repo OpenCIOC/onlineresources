@@ -15,17 +15,15 @@
 # =========================================================================================
 
 
-from collections import defaultdict
-from datetime import date, datetime, time
 import decimal
 import os
+from collections import defaultdict
+from datetime import date, datetime, time
 
-from pyramid.i18n import make_localizer, TranslationStringFactory, TranslationString
-from pyramid.threadlocal import get_current_request
-
-from babel import Locale, dates, numbers
 import formencode.api
-
+from babel import Locale, dates, numbers
+from pyramid.i18n import TranslationString, TranslationStringFactory, make_localizer
+from pyramid.threadlocal import get_current_request
 
 tsf = TranslationStringFactory("cioc")
 

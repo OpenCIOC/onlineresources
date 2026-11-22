@@ -16,14 +16,16 @@
 
 
 import logging
+from collections import namedtuple
 from itertools import groupby
 from operator import attrgetter
-from collections import namedtuple
 
-from pyramid.view import view_config, view_defaults
 from markupsafe import Markup
+from pyramid.view import view_config, view_defaults
 
-from cioc.core import i18n, constants as const, viewbase, validators as ciocvalidators
+from cioc.core import constants as const
+from cioc.core import i18n, viewbase
+from cioc.core import validators as ciocvalidators
 from cioc.core.datesearch import date_search_options_sql
 
 _ = i18n.gettext

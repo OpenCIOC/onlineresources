@@ -23,9 +23,10 @@ import xml.etree.ElementTree as ET
 from formencode import Schema, validators
 from pyramid.view import view_config, view_defaults
 
-# this app
-from cioc.core import validators as ciocvalidators, syslanguage
+from cioc.core import syslanguage
 
+# this app
+from cioc.core import validators as ciocvalidators
 from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
 

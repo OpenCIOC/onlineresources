@@ -18,18 +18,19 @@
 import logging
 import os
 import textwrap
+from concurrent.futures import ThreadPoolExecutor
+from email.utils import formataddr, parseaddr
 from threading import Thread
-from email.utils import parseaddr, formataddr
 
 # 3rd party
 from markupsafe import Markup, escape_silent
 from marrow.mailer import Mailer, Message
-from concurrent.futures import ThreadPoolExecutor
 from marrow.mailer.manager.dynamic import DynamicManager, ScalingPoolExecutor
+
+from cioc.core import constants as const
 
 # this app
 from cioc.core.i18n import gettext as _
-from cioc.core import constants as const
 
 log = logging.getLogger(__name__)
 

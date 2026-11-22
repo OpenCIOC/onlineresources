@@ -17,17 +17,15 @@
 
 # stdlib
 import logging
-from collections import namedtuple
 import xml.etree.ElementTree as ET
-
+from collections import namedtuple
 
 # 3rd party
-from formencode import Schema, ForEach, variabledecode
+from formencode import ForEach, Schema, variabledecode
 from pyramid.view import view_config, view_defaults
 
 # this app
 from cioc.core import validators
-
 from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
 

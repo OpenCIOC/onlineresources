@@ -21,20 +21,22 @@ from datetime import datetime
 
 # 3rd party
 from formencode import ForEach
-from pyramid.view import view_config, view_defaults
 from pyramid.renderers import render
+from pyramid.view import view_config, view_defaults
 
 # this app
 from cioc.core import (
     constants as const,
-    viewbase,
-    i18n,
-    validators,
-    format,
-    syslanguage,
 )
-from cioc.web.admin.notices import get_notices_info
+from cioc.core import (
+    format,
+    i18n,
+    syslanguage,
+    validators,
+    viewbase,
+)
 from cioc.core.rootfactories import BasicRootFactory
+from cioc.web.admin.notices import get_notices_info
 
 log = logging.getLogger(__name__)
 
@@ -492,7 +494,7 @@ class ReminderView(viewbase.ViewBase):
 
                 SELECT @RC AS [Return], @ErrMsg AS ErrMsg
             """
-            dismissed = not not request.POST.get("dismiss")
+            dismissed = bool(request.POST.get("dismiss"))
             cursor = conn.execute(sql, reminder_id, user.Mod, user.User_ID, dismissed)
 
             result = cursor.fetchone()
@@ -571,7 +573,7 @@ class ReminderView(viewbase.ViewBase):
             """
 
             result = conn.execute(
-                sql, reminder_id, user.User_ID, not not user.SuperUser
+                sql, reminder_id, user.User_ID, bool(user.SuperUser)
             ).fetchone()
 
         if not result.Return:

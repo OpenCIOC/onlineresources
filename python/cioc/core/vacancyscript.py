@@ -15,17 +15,17 @@
 # =========================================================================================
 
 
+import xml.etree.ElementTree as ET
+from collections import namedtuple
 from json import dumps
 
-from collections import namedtuple
-import xml.etree.ElementTree as ET
 import isodate
-
 from markupsafe import Markup
-from cioc.core.i18n import gettext as _, format_datetime
 
+from cioc.core.i18n import format_datetime
+from cioc.core.i18n import gettext as _
 
-_fields = "MODIFIED_DATE MODIFIED_BY VacancyChange VacancyFinal".split()
+_fields = ["MODIFIED_DATE", "MODIFIED_BY", "VacancyChange", "VacancyFinal"]
 _xml_transform = [isodate.parse_datetime, str, int, int]
 
 ChangesTuple = namedtuple("ChangesTuple", _fields)

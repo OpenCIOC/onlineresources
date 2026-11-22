@@ -18,7 +18,6 @@
 # stdlib
 import logging
 
-
 # 3rd party
 from pyramid.view import view_config, view_defaults
 

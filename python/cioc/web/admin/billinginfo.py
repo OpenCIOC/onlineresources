@@ -18,14 +18,15 @@
 # stdlib
 import logging
 
+from formencode import ForEach, validators
+
 # 3rd party
 from pyramid.httpexceptions import HTTPInternalServerError
 from pyramid.view import view_config
 
-from formencode import validators, ForEach
-
 # this app
-from cioc.core import i18n, validators as ciocvalidators
+from cioc.core import i18n
+from cioc.core import validators as ciocvalidators
 from cioc.web.admin import viewbase
 
 log = logging.getLogger(__name__)

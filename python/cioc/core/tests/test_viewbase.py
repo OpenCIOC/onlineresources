@@ -15,11 +15,13 @@
 # =========================================================================================
 
 
-from pyramid import testing, url
-from cioc.core import viewbase, constants as const, pageinfo
-from cioc.web import on_new_request, on_context_found
-
 import logging
+
+from pyramid import testing, url
+
+from cioc.core import constants as const
+from cioc.core import pageinfo, viewbase
+from cioc.web import on_context_found, on_new_request
 
 
 class DummyEvent:

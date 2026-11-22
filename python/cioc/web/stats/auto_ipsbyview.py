@@ -19,7 +19,9 @@ import logging
 
 from pyramid.view import view_config, view_defaults
 
-from cioc.core import i18n, constants as const, viewbase, validators as ciocvalidators
+from cioc.core import constants as const
+from cioc.core import i18n, viewbase
+from cioc.core import validators as ciocvalidators
 from cioc.core.datesearch import date_search_options_sql
 
 _ = i18n.gettext
@@ -133,7 +135,7 @@ class Stats1View(viewbase.ViewBase):
             title,
             {
                 "months": list(months),
-                "viewtype_list": list(sorted(viewtype_list)),
+                "viewtype_list": sorted(viewtype_list),
                 "stat_rows": stat_rows,
                 "publist": publist,
                 "link_prefix": link_prefix,

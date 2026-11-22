@@ -16,22 +16,20 @@
 
 
 import itertools
+import logging
 import tempfile
+import zipfile
+from xml.etree import ElementTree as ET
 from xml.sax.saxutils import quoteattr
 
-from xml.etree import ElementTree as ET
-import zipfile
-
+from pyramid.httpexceptions import HTTPInternalServerError, HTTPUnauthorized
 from pyramid.response import Response
-from pyramid.httpexceptions import HTTPUnauthorized, HTTPInternalServerError
 from pyramid.view import view_config
 
 from cioc.core import bufferedzip, i18n, modelstate, validators
 from cioc.core.utf8csv import write_csv_to_zip
 from cioc.core.webobfiletool import FileIterator
 from cioc.web.cic import viewbase
-
-import logging
 
 log = logging.getLogger(__name__)
 
@@ -124,21 +122,20 @@ def _zip_stream(request, model_state):
     log.debug("query values: %s", values)
 
     file = tempfile.TemporaryFile()
-    with bufferedzip.BufferedZipFile(file, "w", zipfile.ZIP_DEFLATED) as zip:
-        with request.connmgr.get_connection("admin") as conn:
-            cursor = conn.execute(sql % model_state.value("version"), *values)
-            root_parameters = cursor.fetchone()
+    with bufferedzip.BufferedZipFile(file, "w", zipfile.ZIP_DEFLATED) as zip, request.connmgr.get_connection("admin") as conn:
+        cursor = conn.execute(sql % model_state.value("version"), *values)
+        root_parameters = cursor.fetchone()
 
-            cursor.nextset()
+        cursor.nextset()
 
-            _get_record_data(
-                root_parameters,
-                cursor,
-                zip,
-                "export%s.xml" % (model_state.value("FileSuffix") or ""),
-            )
+        _get_record_data(
+            root_parameters,
+            cursor,
+            zip,
+            "export%s.xml" % (model_state.value("FileSuffix") or ""),
+        )
 
-            cursor.close()
+        cursor.close()
 
     length = file.tell()
     file.seek(0)

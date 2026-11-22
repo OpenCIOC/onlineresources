@@ -16,7 +16,8 @@
 
 from functools import partial
 
-from cioc.core import constants as const, validators
+from cioc.core import constants as const
+from cioc.core import validators
 from cioc.core.rootfactories import BasicRootFactory
 
 

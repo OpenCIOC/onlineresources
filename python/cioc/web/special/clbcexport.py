@@ -15,15 +15,16 @@
 # =========================================================================================
 
 
-import zipfile, tempfile
+import tempfile
+import zipfile
 
 from pyramid.response import Response
 from pyramid.view import view_config
-from cioc.web.special.clbcupdate import make_401_error
 
 from cioc.core import i18n
 from cioc.core.webobfiletool import FileIterator
 from cioc.web.cic import viewbase
+from cioc.web.special.clbcupdate import make_401_error
 
 _ = i18n.gettext
 

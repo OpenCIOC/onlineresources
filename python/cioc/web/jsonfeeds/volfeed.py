@@ -22,9 +22,10 @@ import logging
 from pyramid.view import view_config
 
 # this app
-from cioc.core import i18n, validators as ciocvalidators
-from cioc.web.vol import viewbase
+from cioc.core import i18n
+from cioc.core import validators as ciocvalidators
 from cioc.core.format import textToHTML
+from cioc.web.vol import viewbase
 
 _ = i18n.gettext
 

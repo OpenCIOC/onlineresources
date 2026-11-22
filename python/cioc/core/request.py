@@ -19,18 +19,16 @@
 import logging
 import typing as t
 
-# 3rd party libs
-from pyramid.request import Request
 from pyramid.decorator import reify
 
-# This app
-from cioc.core.syslanguage import SystemLanguage
+# 3rd party libs
+from pyramid.request import Request
+
 from cioc.core import (
     asset,
     cache,
     config,
     connection,
-    constants as const,
     dboptions,
     passvars,
     recentsearch,
@@ -40,10 +38,17 @@ from cioc.core import (
     syslanguage,
     viewdata,
 )
+from cioc.core import (
+    constants as const,
+)
+
+# This app
+from cioc.core.syslanguage import SystemLanguage
 
 if t.TYPE_CHECKING:
-    from .pageinfo import PageInfo
     from functools import cached_property as reify
+
+    from .pageinfo import PageInfo
 
 
 log = logging.getLogger(__name__)

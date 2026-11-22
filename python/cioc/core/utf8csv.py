@@ -16,8 +16,8 @@
 
 # this is adapted from the example at the bottom of https://docs.python.org/2/library/csv.html
 import csv
-import tempfile
 import io
+import tempfile
 
 
 class SQLServerBulkDialect(csv.Dialect):

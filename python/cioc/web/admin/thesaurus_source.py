@@ -15,22 +15,17 @@
 # =========================================================================================
 
 
+# import elementtree.ElementTree as ET
+import collections
 import logging
-
-
 import xml.etree.ElementTree as ET
 
-# import elementtree.ElementTree as ET
-
-import collections
-
-from formencode import Schema, validators, foreach, variabledecode, Any
+from formencode import Any, Schema, foreach, validators, variabledecode
 from pyramid.view import view_config, view_defaults
 
 from cioc.core import validators as ciocvalidators
-from cioc.web.admin.viewbase import AdminViewBase
-
 from cioc.core.i18n import gettext as _
+from cioc.web.admin.viewbase import AdminViewBase
 
 log = logging.getLogger(__name__)
 templateprefix = "cioc.web.admin:templates/thesaurus/"

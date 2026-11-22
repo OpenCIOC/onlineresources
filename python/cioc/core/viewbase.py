@@ -14,15 +14,14 @@
 #  limitations under the License.
 # =========================================================================================
 
+import logging
 import xml.etree.ElementTree as ET
 
-from pyramid.renderers import render_to_response, render
 from pyramid.httpexceptions import HTTPFound
+from pyramid.renderers import render, render_to_response
 
-from cioc.core import pageinfo, template, asset, modelstate, security
+from cioc.core import modelstate, pageinfo, security, template
 from cioc.core.rootfactories import BasicRootFactory
-
-import logging
 
 log = logging.getLogger(__name__)
 

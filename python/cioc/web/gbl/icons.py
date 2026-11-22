@@ -18,9 +18,10 @@
 # stdlib
 import logging
 
+from markupsafe import Markup
+
 # 3rd party
 from pyramid.view import view_config, view_defaults
-from markupsafe import escape_silent as h, Markup
 
 # this app
 from cioc.core.i18n import gettext as _

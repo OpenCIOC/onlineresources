@@ -17,22 +17,22 @@
 
 # stdlib
 import logging
-
 import xml.etree.ElementTree as ET
-from datetime import timedelta, date, datetime
-
+from datetime import date, datetime, timedelta
 from itertools import groupby
 
 # 3rd Party
-from formencode import Schema, validators, ForEach, All
+from formencode import All, ForEach, Schema, validators
 from pyramid.view import view_config, view_defaults
 
-# this app
-from cioc.core import validators as ciocvalidators, constants as const, rootfactories
-from cioc.core.viewbase import security_failure, init_page_info, error_page
-from cioc.core.email import send_email, format_message
+from cioc.core import constants as const
+from cioc.core import rootfactories
 
-from cioc.core.i18n import gettext, format_date
+# this app
+from cioc.core import validators as ciocvalidators
+from cioc.core.email import format_message, send_email
+from cioc.core.i18n import format_date, gettext
+from cioc.core.viewbase import error_page, init_page_info, security_failure
 from cioc.web.admin.viewbase import AdminViewBase, get_domain
 
 log = logging.getLogger(__name__)
@@ -434,20 +434,17 @@ class SharingProfile(AdminViewBase):
             kwnames = ",".join(x.join(("@", "=?")) for x in kwnames)
 
             with request.connmgr.get_connection("admin") as conn:
-                sql = """
+                sql = f"""
                 Declare @ErrMsg as nvarchar(500),
                 @RC as int,
                 @ProfileID as int
 
                 SET @ProfileID = ?
 
-                EXECUTE @RC = dbo.sp_{}_SharingProfile_u @ProfileID OUTPUT, ?, ?, {}, @ErrMsg=@ErrMsg OUTPUT
+                EXECUTE @RC = dbo.sp_{domain.str}_SharingProfile_u @ProfileID OUTPUT, ?, ?, {kwnames}, @ErrMsg=@ErrMsg OUTPUT
 
                 SELECT @RC as [Return], @ErrMsg AS ErrMsg, @ProfileID as ProfileID
-                """.format(
-                    domain.str,
-                    kwnames,
-                )
+                """
 
                 log.debug("sql: %s", sql)
                 log.debug("args: %s", args)

@@ -14,21 +14,22 @@
 #  limitations under the License.
 # =========================================================================================
 
-import os
-import logging
 import itertools
+import logging
+import os
 from functools import partial
 
 from markupsafe import Markup
+from pyramid.view import view_config
 from webhelpers2.html import tags
 
-from cioc.core import template, viewbase, i18n, constants as const
-from cioc.web.cic.viewbase import CicViewBase
-from cioc.core.modelstate import convert_options
-from cioc.web.gbl.icons import make_icon_html
+from cioc.core import constants as const
+from cioc.core import i18n, template, viewbase
 from cioc.core.browselist import makeAlphaList, makeAlphaListItems
+from cioc.core.modelstate import convert_options
 from cioc.core.utils import read_file
-from pyramid.view import view_config
+from cioc.web.cic.viewbase import CicViewBase
+from cioc.web.gbl.icons import make_icon_html
 
 from .csearch import ChildCareSearch
 
@@ -492,7 +493,7 @@ class LayoutSearch:
         namespace = {
             "TOGGLE_NAV_TITLE": gettext("Toggle navigation", request),
             "MENU_TITLE": search_info.MenuTitle
-            or (_("Main Menu") if not not user else None),
+            or (_("Main Menu") if user else None),
             "MENU_MESSAGE": search_info.MenuMessage,
             "MENU_GLYPH": search_info.MenuGlyph,
             "BASIC_SEARCH": search_form() if show_cic_search_form else None,
@@ -544,7 +545,7 @@ class LayoutSearch:
             "QUICK_SEARCHES": quick_searches,
             "QUICK_SEARCHES_TAB": quick_searches_tab,
             "QUICK_SEARCHES_NOTAB": quick_searches_notab,
-            "LOGGED_IN": not not user,
+            "LOGGED_IN": bool(user),
             "NOT_LOGGED_IN": not user,
             "OTHER_LANGS": other_langs,
             "QUICK_SEARCH_TITLE": search_info.QuickSearchTitle
@@ -570,9 +571,7 @@ class LayoutSearch:
             or gettext("Explore", request),
             "SEARCH_OTHER_GLYPH": search_info.OtherSearchGlyph or "hand-right",
             "SEARCH_OTHER_MESSAGE": search_info.OtherSearchMessage,
-            "SEARCH_MENU": not not (
-                search_info.MenuMessage or user or self.menu_items_custom
-            ),
+            "SEARCH_MENU": bool(search_info.MenuMessage or user or self.menu_items_custom),
             "SEARCH_MENU_ITEMS": search_menu_items,
             "SERVICE_CATEGORY_TITLE": gettext("Service Categories", request),
             "SERVICE_CATEGORY": service_category,
@@ -583,7 +582,7 @@ class LayoutSearch:
             "VOL_LINK": vol_link,
             "VOL_LINK_TEXT": vol_link_text,
             "SEARCH_FORM_START": kwargs["searchform_start"],
-            "HAS_KEYWORD_SEARCH": not not search_info.BSrchKeywords,
+            "HAS_KEYWORD_SEARCH": bool(search_info.BSrchKeywords),
             "KEYWORD_SEARCH_BOX": kwargs["searchform_keyword"],
             "KEYWORD_SEARCH_IN": kwargs["searchform_in_values"],
             "COMMUNITY_SEARCH": kwargs["searchform_community"],

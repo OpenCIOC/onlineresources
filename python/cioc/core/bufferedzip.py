@@ -14,12 +14,12 @@
 #  limitations under the License.
 # =========================================================================================
 
+import binascii
+import shutil
+import struct
 import time
 import zipfile
 import zlib
-import binascii
-import struct
-import shutil
 
 
 # From https://stackoverflow.com/a/299830/108518

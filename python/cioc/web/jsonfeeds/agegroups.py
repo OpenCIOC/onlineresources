@@ -27,8 +27,7 @@ from pyramid.httpexceptions import (
 from pyramid.view import view_config
 
 # this app
-from cioc.core import i18n
-from cioc.core import viewbase
+from cioc.core import i18n, viewbase
 
 log = logging.getLogger(__name__)
 

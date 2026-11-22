@@ -20,9 +20,7 @@ from cioc.core.i18n import gettext as _
 
 
 def has_been_launched(request):
-    return not not (
-        request.dboptions.ClientTrackerIP and "ctlaunched" in request.session
-    )
+    return bool(request.dboptions.ClientTrackerIP and "ctlaunched" in request.session)
 
 
 _details_add_record_template = Markup('<span class="NoWrap ListUI">%s</span>')

@@ -21,12 +21,13 @@ import logging
 log = logging.getLogger(__name__)
 
 # Python Libraries
-from collections import namedtuple
 import json
+from collections import namedtuple
+
+from markupsafe import Markup
 
 # 3rd Party Libraries
 from pyramid.view import view_config, view_defaults
-from markupsafe import Markup
 
 # CIOC Libraries
 from cioc.core import i18n, validators
@@ -257,15 +258,15 @@ class ActivtionsView(CicViewBase):
             )
             can_rollup = """CAST(0 AS bit)"""
 
-        sql = """
+        sql = f"""
             DECLARE @MemberID int
             SET @MemberID = ?
             SELECT tm.Code,ISNULL(tmd.AltTerm,tmd.Term) AS Term,
             PreferredTerm,
-            {},
-            {} AS CAN_ACTIVATE,
-            {} AS CAN_DEACTIVATE,
-            {} AS CAN_ROLLUP,
+            {active_sql},
+            {can_activate} AS CAN_ACTIVATE,
+            {can_deactivate} AS CAN_DEACTIVATE,
+            {can_rollup} AS CAN_ROLLUP,
             CAST(CASE WHEN EXISTS(SELECT * FROM TAX_Term WHERE ParentCode=tm.Code) THEN 1 ELSE 0 END AS bit) AS HAS_CHILDREN,
             COUNT(DISTINCT tl.NUM) AS CountRecords
             FROM TAX_Term tm
@@ -278,18 +279,12 @@ class ActivtionsView(CicViewBase):
                     AND EXISTS(SELECT *
                         FROM GBL_BaseTable bt
                         WHERE bt.NUM=tl.NUM
-                        {}
+                        {records_criteria}
                         )
             WHERE tm.ParentCode = ?
             GROUP BY tm.Code, tm.CdLvl, tm.CdLvl1, ISNULL(tmd.AltTerm,tmd.Term), tm.Active, tm.PreferredTerm, tm.ParentCode
             ORDER BY tm.Code
-        """.format(
-            active_sql,
-            can_activate,
-            can_deactivate,
-            can_rollup,
-            records_criteria,
-        )
+        """
 
         terms = []
         with request.connmgr.get_connection("admin") as conn:

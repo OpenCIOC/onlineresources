@@ -19,14 +19,15 @@
 import logging
 from collections import defaultdict
 
+from formencode import Schema
+
 # 3rd Party Libraries
 from pyramid.httpexceptions import HTTPNotFound
 from pyramid.view import view_config, view_defaults
-from markupsafe import Markup
-from formencode import ForEach, Schema
 
 # CIOC Libraries
-from cioc.core import i18n, validators as ciocvalidators
+from cioc.core import i18n
+from cioc.core import validators as ciocvalidators
 from cioc.web.cic.viewbase import CicViewBase
 
 log = logging.getLogger(__name__)

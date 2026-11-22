@@ -21,16 +21,14 @@ import tempfile
 import zipfile
 from datetime import datetime
 
-
 from formencode import Schema, validators
 from pyramid.view import view_config, view_defaults
 
 from cioc.core import validators as ciocvalidators
 from cioc.core.bufferedzip import BufferedZipFile
+from cioc.core.i18n import gettext as _
 from cioc.core.utf8csv import write_csv_to_zip
 from cioc.core.webobfiletool import FileIterator
-
-from cioc.core.i18n import gettext as _
 from cioc.web.admin import viewbase
 
 log = logging.getLogger(__name__)

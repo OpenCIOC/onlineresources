@@ -16,27 +16,26 @@
 
 
 import logging
-
-
 import xml.etree.ElementTree as ET
 
 try:
     from cgi import escape
 except ImportError:
     from html import escape
-import urllib.request, urllib.error, urllib.parse
 import codecs
 import os
+import urllib.error
+import urllib.parse
+import urllib.request
 
 from formencode import Schema, validators
 from pyramid.view import view_config, view_defaults
 
 from cioc.core import validators as ciocvalidators
-from cioc.core.utils import read_file
-
 from cioc.core.i18n import gettext as _
-from cioc.web.admin import viewbase
 from cioc.core.template import _system_layout_dir
+from cioc.core.utils import read_file
+from cioc.web.admin import viewbase
 
 log = logging.getLogger(__name__)
 
