@@ -125,7 +125,7 @@ class ViewData:
         use_view_cic = request.params.get("UseCICVwTmp", None)
         use_view_cic_tmp = None
         try:
-            use_view_cic = int(use_view_cic)
+            use_view_cic = int(use_view_cic, 10)
             if not IsIDType(use_view_cic):
                 raise ValueError(use_view_cic)
 
@@ -137,7 +137,7 @@ class ViewData:
         use_view_vol = request.params.get("UseVOLVwTmp", None)
         use_view_vol_tmp = None
         try:
-            use_view_vol = int(use_view_vol)
+            use_view_vol = int(use_view_vol, 10)
             if not IsIDType(use_view_vol):
                 raise ValueError(use_view_vol)
 

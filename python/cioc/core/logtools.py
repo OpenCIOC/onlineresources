@@ -15,6 +15,7 @@
 # =========================================================================================
 
 import os
+import stat
 import time
 import logging.handlers
 from . import constants as const
@@ -32,6 +33,66 @@ def _get_app_name():
         _app_name = os.path.split(app_path)[1]
 
     return _app_name
+
+
+class DatedLogHandler(logging.handlers.BaseRotatingHandler):
+    interval = 60 * 60 * 24
+
+    def __init__(self, name):
+        global _log_root
+
+        app_name = _get_app_name()
+
+        if _log_root is None:
+            _log_root = os.environ.get("CIOC_LOG_ROOT", "d:\\logs")
+
+        self._logfilename = os.path.join(_log_root, app_name, "python", name)
+        self._logfiletemplate = self._logfilename.replace("%", "%%") + ".%Y-%m-%d"
+
+        current_time = int(time.time())
+        current_filename = self._get_filename(current_time)
+
+        if os.path.exists(self._logfilename):
+            t = int(os.stat(self._logfilename)[stat.ST_MTIME])
+            target_filename = self._get_filename(t)
+            if not os.path.exists(target_filename):
+                self.rotate(self._logfilename, target_filename)
+
+        self.rolloverAt = self.computeRollover(current_time)
+
+        logging.handlers.BaseRotatingHandler.__init__(
+            self, current_filename, mode="a", encoding="utf-8", delay=False
+        )
+
+    def _get_filename(self, current_time: int):
+        return time.strftime(self._logfiletemplate, time.gmtime(current_time))
+
+    def computeRollover(self, currentTime: int):
+        t = time.gmtime(currentTime)
+        currentHour = t[3]
+        currentMinute = t[4]
+        currentSecond = t[5]
+
+        rotate_ts = self.interval
+        r = rotate_ts - ((currentHour * 60 + currentMinute) * 60 + currentSecond)
+        if r <= 0:
+            r += self.interval
+
+        return currentTime + r
+
+    def shouldRollover(self, record):
+        t = int(time.time())
+        return t >= self.rolloverAt
+
+    def doRollover(self):
+        currentTime = int(time.time())
+
+        self.close()
+
+        self.baseFilename = self._get_filename(currentTime)
+        self.stream = self._open()
+
+        self.rolloverAt = self.computeRollover(currentTime)
 
 
 class TimedRotatingFileHandler(logging.handlers.TimedRotatingFileHandler):
@@ -52,7 +113,7 @@ class TimedRotatingFileHandler(logging.handlers.TimedRotatingFileHandler):
         self._logfilename = os.path.join(_log_root, app_name, "python", name)
 
         logging.handlers.TimedRotatingFileHandler.__init__(
-            self, self._logfilename, "midnight", delay=True
+            self, self._logfilename, "midnight", delay=False
         )
 
         t = self.rolloverAt - self.interval

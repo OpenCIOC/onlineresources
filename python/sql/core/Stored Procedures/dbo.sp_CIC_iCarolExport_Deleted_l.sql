@@ -138,7 +138,8 @@ CASE
 	ELSE 1 END AS DELETE_ORDER
 FROM dbo.CIC_iCarolImportAllRecords ic
 INNER JOIN dbo.CIC_iCarolImport ii ON ic.ResourceAgencyNum=ii.ResourceAgencyNum AND ic.LangID=ii.LangID AND ic.LangID=0
-LEFT JOIN GBL_BaseTable bt on bt.NUM=ic.UniqueIDPriorSystem
+INNER JOIN dbo.CIC_iCarolImportAllRecords ia on ii.ResourceAgencyNum=ia.ResourceAgencyNum
+LEFT JOIN dbo.GBL_BaseTable bt on bt.NUM=ic.UniqueIDPriorSystem
 LEFT JOIN dbo.GBL_BT_OLS ols ON bt.NUM=ols.NUM
     AND (
 		ic.TaxonomyLevelName IN ('Program') AND ols.OLS_ID IN (3,4)
@@ -146,7 +147,7 @@ LEFT JOIN dbo.GBL_BT_OLS ols ON bt.NUM=ols.NUM
         OR (ic.TaxonomyLevelName='Agency' AND ols.OLS_ID=1)
     )
     AND ols.QUEUE_FOR_EXPORT<>1
-LEFT JOIN CIC_BT_DST dst on dst.NUM=bt.NUM AND dst.DST_ID=@DST_ID
+LEFT JOIN dbo.CIC_BT_DST dst on dst.NUM=bt.NUM AND dst.DST_ID=@DST_ID
 WHERE 
 ic.RecordOwner IN ('LON','BTN','OAK','MIL','MHH','TCH','SWL','ACT','CEN','CCD','CEH','YCC','TCC','ONT')
 AND (
@@ -163,13 +164,20 @@ CASE
 	ELSE 1 END AS DELETE_ORDER
 FROM dbo.CIC_iCarolImportAllRecords ic
 INNER JOIN dbo.CIC_iCarolImport ii ON ic.ResourceAgencyNum=ii.ResourceAgencyNum AND ic.LangID=ii.LangID AND ic.LangID=0
-LEFT JOIN GBL_BaseTable bt on bt.NUM=ic.UniqueIDPriorSystem
+INNER JOIN dbo.CIC_iCarolImportAllRecords ia on ii.ResourceAgencyNum=ia.ResourceAgencyNum
+LEFT JOIN dbo.GBL_BaseTable bt on bt.NUM=ic.UniqueIDPriorSystem
 LEFT JOIN dbo.GBL_BT_OLS ols ON bt.NUM=ols.NUM AND 
 		(ic.TaxonomyLevelName = ('ProgramAtSite') AND ols.OLS_ID IN (3,4))
 		AND ols.QUEUE_FOR_EXPORT<>1
-LEFT JOIN CIC_BT_DST dst on dst.NUM=bt.NUM AND dst.DST_ID=@DST_ID
+LEFT JOIN dbo.CIC_BT_DST dst on dst.NUM=bt.NUM AND dst.DST_ID=@DST_ID
 WHERE 
-ic.RecordOwner IN ('LON','BTN','OAK','MIL','MHH','TCH','SWL','ACT','CEN','CCD','CEH','YCC','TCC','ONT')
+(
+	ic.RecordOwner IN ('LON','BTN','OAK','MIL','MHH','TCH','SWL','ACT','CEN','CCD','CEH','YCC','TCC','ONT')
+	OR (
+		ic.RecordOwner IS NULL
+		AND LEFT(ic.UniqueIDPriorSystem,3) IN ('LON','BTN','OAK','MIL','MHH','TCH','SWL','ACT','CEN','CCD','CEH','YCC','TCC','ONT')
+	)
+)
 AND (
 	dst.BT_DST_ID IS NULL
 	OR NOT EXISTS(SELECT * FROM dbo.GBL_BT_OLS_prog_at_site ols WHERE ols.EXTERNAL_ID=ic.ResourceAgencyNum)

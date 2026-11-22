@@ -1033,7 +1033,8 @@ SET NOCOUNT OFF
 
             if request.params.get("DebugPDF") != "True":
                 params = dict(list(request.GET.items()))
-                vw_tmp = params.pop("UseCICVwTmp", None)
+                params.pop("UseCICVwTmp", None)
+                vw_tmp = model_state.value("UseCICVwTmp")
                 if vw_tmp:
                     params["UseCICVw"] = vw_tmp
                 exclude = ["Number", "InlineResults", "ErrMsg", "InfoMsg"]

@@ -86,7 +86,7 @@ cicuser = user.cic
 <div class="record-details">
 	<div class="RecordDetailsHeader TitleBox">
 		<div class="row">
-			<div class="col-sm-${'8' if logo_link is not None else '12'}" ">
+			<div class="col-sm-${'8' if logo_link is not None else '12'}">
 				<h2>${org_level_1_linked}</h2>
 				%if org_level_2to5_linked:
 				<h3>${org_level_2to5_linked}</h3>
@@ -128,14 +128,14 @@ cicuser = user.cic
 			%endif
 
 			%if (request.user or request.dboptions.PrintModePublic) and cicview.PrintTemplate:
-			<a role="button" class="btn btn-info hidden-xs" href="${makeDetailsLink(num, 'PrintMd=on&UseCICVwTmp=' + request.params.get(" UseCICVwTmp", '' ))}" target="_BLANK">
+			<a role="button" class="btn btn-info hidden-xs" href="${makeDetailsLink(num, 'PrintMd=on&UseCICVwTmp=' + request.model_state.value("UseCICVwTmp", '' ))}" target="_BLANK">
 				<span class="fa fa-print" aria-hidden="true"></span>
 				${_('Print Version')}${'' if request.user else ' (' + _('New Window') + ')'}
 			</a>
 			%endif
 
 			%if cicview.AllowPDF and request.user:
-			<a role="button" class="btn btn-info hidden-xs hidden-sm" href="${makeDetailsLink(num + '/pdf', 'UseCICVwTmp=' + request.params.get('UseCICVwTmp', ''))}" target="_BLANK">
+			<a role="button" class="btn btn-info hidden-xs hidden-sm" href="${makeDetailsLink(num + '/pdf', 'UseCICVwTmp=' + request.model_state.value('UseCICVwTmp', ''))}" target="_BLANK">
 				<span class="fa fa-file-pdf-o" aria-hidden="true"></span>
 				${_('PDF Version')}${'' if request.user else ' (' + _('New Window') + ')'}
 			</a>
