@@ -26,12 +26,12 @@ Function checkAgeData(decAge)
 		If IsNumeric(decAge) Then
 			decAge = CSng(decAge)
 			If decAge < 0 Then
-				Call handleError(TXT_WARNING & TXT_WARNING_AGE & "&quot;" & decAge & "&quot;" & TXT_IS_NEGATIVE, _
+				Call handleError(TXT_WARNING & TXT_WARNING_AGE & "&quot;" & Server.HTMLEncode(decAge) & "&quot;" & TXT_IS_NEGATIVE, _
 					vbNullString, vbNullString)
 				decAge = Null
 			End If
 		Else
-			Call handleError("&quot;" & decAge & "&quot;" & TXT_IS_NOT_A_NUMBER, _
+			Call handleError("&quot;" & Server.HTMLEncode(decAge) & "&quot;" & TXT_IS_NOT_A_NUMBER, _
 				vbNullString, vbNullString)
 			decAge = Null
 		End If
@@ -42,7 +42,7 @@ End Function
 Function checkDate(dDate)
 	If Not Nl(dDate) Then
 		If Not IsSmallDate(dDate) Then
-			Call handleError(TXT_WARNING & TXT_WARNING_AGE & "&quot;" & dDate & "&quot;" & TXT_INVALID_DATE_FORMAT & DateString(MIN_SMALL_DATE,True) & TXT_AND_LC & DateString(MAX_SMALL_DATE,True), _
+			Call handleError(TXT_WARNING & TXT_WARNING_AGE & "&quot;" & Server.HTMLEncode(dDate) & "&quot;" & TXT_INVALID_DATE_FORMAT & DateString(MIN_SMALL_DATE,True) & TXT_AND_LC & DateString(MAX_SMALL_DATE,True), _
 				vbNullString, vbNullString)
 			dDate = Null
 		Else
@@ -175,7 +175,7 @@ Public GHIDx
 Public GHIDGRP
 Public GHName
 Public GHPBID
-		
+
 Public Sub setDataBasic(strSuffix,intGHPBID)
 	Suffix = Nz(strSuffix,vbNullString)
 	GHType = Request("GHType" & strSuffix)
@@ -241,7 +241,7 @@ Public Sub setDataAdvanced()
 	If Not IsIDList(GHIDx) Then
 		GHIDx = Null
 	End If
-	
+
 	strQueryString = reReplace(strQueryString,"(&)?GHIDx" & Suffix & "=([^&$])*",vbNullString,True,False,True,False)
 	If Not Nl(strQueryString) Then
 		strQueryString = strQueryString & "&GHIDx" & Suffix & "=" & GHIDx
@@ -259,7 +259,7 @@ Public Sub SearchHeadings()
 						"INNER JOIN CIC_BT_PB pb ON gh.BT_PB_ID = pb.BT_PB_ID " & _
 						"WHERE pb.NUM=bt.NUM and pb.PB_ID=" & GHPBID & "))"
 				strCon = AND_CON
-			
+
 				If bSearchDisplay Then
 					strSearchInfoSQL = strSearchInfoSQL & vbCrLf & _
 						"SELECT @searchData = ISNULL(pbn.Name,pb.PubCode)" & _
@@ -275,7 +275,7 @@ Public Sub SearchHeadings()
 					"(EXISTS(SELECT * FROM CIC_BT_PB pb WHERE pb.NUM=bt.NUM AND pb.PB_ID=" & GHPBID & _
 					" AND NOT EXISTS(SELECT * FROM CIC_BT_PB_GH gh WHERE gh.BT_PB_ID=pb.BT_PB_ID)))"
 				strCon = AND_CON
-			
+
 				If bSearchDisplay Then
 					strSearchInfoSQL = strSearchInfoSQL & vbCrLf & _
 						"SELECT @searchData = ISNULL(pbn.Name,pb.PubCode)" & _
@@ -338,14 +338,14 @@ Public Sub SearchHeadings()
 							strCon = AND_CON
 						End If
 						If Not Nl(GHIDGRP) Then
-							strWhere = strWhere & strCon & _ 
+							strWhere = strWhere & strCon & _
 								"(EXISTS(SELECT * FROM CIC_BT_PB_GH pgh " & _
 								"INNER JOIN CIC_GeneralHeading gh ON pgh.GH_ID=gh.GH_ID " & _
 								"WHERE pgh.NUM_Cache=bt.NUM AND gh.HeadingGroup IN (" & GHIDGRP & ")))"
 							strCon = AND_CON
 						End If
 				End Select
-				
+
 				strSearchInfoSQL = strSearchInfoSQL & vbCrLf & _
 					"SET @searchData = NULL" & vbCrLf & _
 					"DECLARE @tmpHeadings" & Suffix & " TABLE (HeadingName nvarchar(200))"
@@ -365,7 +365,7 @@ Public Sub SearchHeadings()
 						" WHERE ghn.GroupID IN (" & GHIDGRP & ")" & _
 						" AND ghn.LangID=(SELECT TOP 1 LangID FROM CIC_GeneralHeading_Group_Name WHERE GroupID=ghn.GroupID ORDER BY CASE WHEN LangID=" & g_objCurrentLang.LangID & " THEN 0 ELSE 1 END, LangID)"
 				End If
-					
+
 				strSearchInfoSQL = strSearchInfoSQL & vbCrLf & _
 					"SELECT @searchData = COALESCE(@searchData + '</em>" & IIf(GHType="AF",TXT_AND_LC,TXT_OR_LC) & "<em>','')" & _
 						" + HeadingName FROM @tmpHeadings" & Suffix & " tm ORDER BY tm.HeadingName" & vbCrLf & _
@@ -666,7 +666,7 @@ Sub setCICBasicSearchData()
 		Case "R"
 			strWhere = strWhere & strCon & "(ccbt.NUM IS NOT NULL)"
 			strCon = AND_CON
-		
+
 			If bSearchDisplay Then
 				intCurrentSearch = intCurrentSearch + 1
 				ReDim Preserve aSearch(intCurrentSearch)
@@ -675,7 +675,7 @@ Sub setCICBasicSearchData()
 		Case "N"
 			strWhere = strWhere & strCon & "(ccbt.NUM IS NULL)"
 			strCon = AND_CON
-		
+
 			If bSearchDisplay Then
 				intCurrentSearch = intCurrentSearch + 1
 				ReDim Preserve aSearch(intCurrentSearch)
@@ -719,7 +719,7 @@ Sub setCICBasicSearchData()
 		Set rsComm = Nothing
 		Set cmdComm = Nothing
 		Set cnnComm = Nothing
-	
+
 		If bSearchDisplay Then
 			strSearchInfoSQL = strSearchInfoSQL & vbCrLf & _
 				"SET @searchData = NULL" & vbCrLf & _
@@ -739,7 +739,7 @@ Sub setCICBasicSearchData()
 	If bURL Then
 		strWhere = strWhere & strCon & "(btd.WWW_ADDRESS IS NOT NULL)"
 		strCon = AND_CON
-	
+
 		If bSearchDisplay Then
 			intCurrentSearch = intCurrentSearch + 1
 			ReDim Preserve aSearch(intCurrentSearch)
@@ -800,7 +800,7 @@ Call objHeadingParams2.SearchHeadings()
 				strWhere = strWhere & strCon & "(" & strSubjSrch & _
 					Join(aSubjID,") AND " & strSubjSrch) & "))"
 				strCon = AND_CON
-			
+
 				strSearchInfoSQL = strSearchInfoSQL & vbCrLf & _
 					"SET @searchData = NULL" & vbCrLf & _
 					"SELECT @searchData = COALESCE(@searchData + '</em>" & TXT_AND_LC & "<em>','') + sjn.Name" & vbCrLf & _
@@ -819,7 +819,7 @@ Call objHeadingParams2.SearchHeadings()
 
 	Dim strOrgName, _
 		strOrgNameCon
-	
+
 	strOrgNameCon = vbNullString
 
 	If Not Nl(strOrg1) Then
@@ -909,8 +909,8 @@ Call objHeadingParams2.SearchHeadings()
 					" OR (" & ConvertFloatSQL(decAge2) & "<=cbt.MAX_AGE)" & _
 				"))" & _
 			")"
-		
-			If bSearchDisplay Then		
+
+			If bSearchDisplay Then
 				intCurrentSearch = intCurrentSearch + 1
 				ReDim Preserve aSearch(intCurrentSearch)
 				If decAge1 = decAge2 Then
@@ -930,7 +930,7 @@ Call objHeadingParams2.SearchHeadings()
 				"))" & _
 			")"
 
-			If bSearchDisplay Then		
+			If bSearchDisplay Then
 				intCurrentSearch = intCurrentSearch + 1
 				ReDim Preserve aSearch(intCurrentSearch)
 				If Not Nl(strAgeGroupName) Then
@@ -956,14 +956,14 @@ Call objHeadingParams2.SearchHeadings()
 				")"
 				strAgeCritCon = OR_CON
 
-				If bSearchDisplay Then			
+				If bSearchDisplay Then
 					strAgeList = strAgeList & strAgeListCon & "<em>" & iAge & " " & TXT_YEARS & "</em>"
 				End If
 				strAgeListCon = TXT_OR_LC
 			End If
 		Next
-	
-		If bSearchDisplay And Not Nl(strAgeList) Then		
+
+		If bSearchDisplay And Not Nl(strAgeList) Then
 			intCurrentSearch = intCurrentSearch + 1
 			ReDim Preserve aSearch(intCurrentSearch)
 			aSearch(intCurrentSearch) = TXT_AGES & TXT_COLON & strAgeList
@@ -1062,11 +1062,11 @@ If Not Nl(decNearLatitude) And Not Nl(decNearLongitude) Then
 	If Not Nl(decNearDistance) Then
 		strWhere = strWhere & strCon
 		strCon = AND_CON
-	
+
 		If bNearUnmapped Then
 			strWhere = strWhere & "(bt.GEOCODE_TYPE = 0 OR "
 		End If
-	
+
 		strWhere = strWhere & _
 			"(bt.LONGITUDE BETWEEN @MinLongitude AND @MaxLongitude" & _
 			" AND bt.LATITUDE BETWEEN @MinLatitude AND @MaxLatitude" & _
@@ -1075,7 +1075,7 @@ If Not Nl(decNearLatitude) And Not Nl(decNearLongitude) Then
 		If bNearUnmapped Then
 			strWhere = strWhere & ")"
 		End If
-	
+
 		If bSearchDisplay Then
 			intCurrentSearch = intCurrentSearch + 1
 			ReDim Preserve aSearch(intCurrentSearch)
@@ -1112,12 +1112,12 @@ ElseIf Not Nl(strVacancy) Then
 				strWhere = strWhere & strCon & _
 					"(EXISTS(SELECT * FROM CIC_BT_VUT vut INNER JOIN CIC_BT_VUT_TP vtp ON vut.BT_VUT_ID=vtp.BT_VUT_ID WHERE vut.NUM=bt.NUM AND vut.Vacancy > 0 AND vtp.VTP_ID=" & intVacancyTP & ")" & vbCrLf & _
 					"OR EXISTS(SELECT * FROM CIC_BT_VUT vut WHERE vut.NUM=bt.NUM AND vut.Vacancy > 0 AND NOT EXISTS(SELECT * FROM CIC_BT_VUT_TP vtp WHERE vtp.BT_VUT_ID=vut.BT_VUT_ID)))"
-				strCon = AND_CON	
+				strCon = AND_CON
 			Case "W"
 				strWhere = strWhere & strCon & _
 					"(EXISTS(SELECT * FROM CIC_BT_VUT vut INNER JOIN CIC_BT_VUT_TP vtp ON vut.BT_VUT_ID=vtp.BT_VUT_ID WHERE vut.NUM=bt.NUM AND (vut.Vacancy > 0 OR vut.WaitList=1) AND vtp.VTP_ID=" & intVacancyTP & ")" & vbCrLf & _
 					"OR EXISTS(SELECT * FROM CIC_BT_VUT vut WHERE vut.NUM=bt.NUM AND (vut.Vacancy > 0 OR vut.WaitList=1) AND NOT EXISTS(SELECT * FROM CIC_BT_VUT_TP vtp WHERE vtp.BT_VUT_ID=vut.BT_VUT_ID)))"
-				strCon = AND_CON	
+				strCon = AND_CON
 		End Select
 	End If
 End If
@@ -1156,7 +1156,7 @@ End If
 If Not Nl(strOCG) Then
 	strWhere = strWhere & strCon & "(cbt.OCG_NO=" & QsNl(strOCG) & ")"
 	strCon = AND_CON
-	
+
 	If bSearchDisplay Then
 		intCurrentSearch = intCurrentSearch + 1
 		ReDim Preserve aSearch(intCurrentSearch)
@@ -1171,7 +1171,7 @@ End If
 If Not Nl(strOrgNUM) Then
 	strWhere = strWhere & strCon & "(" & QsNl(strOrgNUM) & " IN (bt.NUM, bt.ORG_NUM))"
 	strCon = AND_CON
-	
+
 	If bSearchDisplay Then
 		strSearchInfoSQL = strSearchInfoSQL & vbCrLf & _
 			"SET @searchData = NULL" & vbCrLf & _
@@ -1191,7 +1191,7 @@ If Not Nl(strServiceNUM) Then
 		" OR EXISTS(SELECT * FROM GBL_BT_LOCATION_SERVICE ls WHERE SERVICE_NUM=" & QsNl(strServiceNUM) & " AND LOCATION_NUM=bt.NUM)" & _
 		")"
 	strCon = AND_CON
-	
+
 	If bSearchDisplay Then
 		strSearchInfoSQL = strSearchInfoSQL & vbCrLf & _
 			"SET @searchData = NULL" & vbCrLf & _
