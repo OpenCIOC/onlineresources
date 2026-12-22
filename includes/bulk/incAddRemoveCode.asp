@@ -1,4 +1,4 @@
-<%
+﻿<%
 ' =========================================================================================
 '  Copyright 2016 Community Information Online Consortium (CIOC) and KCL Software Solutions Inc.
 '
@@ -58,7 +58,7 @@ End Select
 
 Dim cmdHistory
 Set cmdHistory = Server.CreateObject("ADODB.Command")
-		
+
 With cmdHistory
 	.ActiveConnection = getCurrentAdminCnn()
 	.CommandText = strHistoryProcName
@@ -101,17 +101,17 @@ ElseIf Not ( _
 		Or Not Nl(intSynchID) Or strActionType="DXXX" _
 		) Then
 	bError = True
-	Call handleError(TXT_INVALID_CODE & intID, _
+	Call handleError(TXT_INVALID_CODE & Server.HTMLEncode(intID), _
 	vbNullString, _
 	vbNullString)
 ElseIf strCType="NC" And Not (IsNAICSType(intID) Or strActionType="DXXX") Then
 	bError = True
-	Call handleError(TXT_INVALID_CODE & intID, _
+	Call handleError(TXT_INVALID_CODE & Server.HTMLEncode(intID), _
 	vbNullString, _
 	vbNullString)
 ElseIf strCType="TX" And Not (IsLinkedTaxCodeList(intID) Or strActionType="DXXX") Then
 	bError = True
-	Call handleError(TXT_INVALID_CODE & intID, _
+	Call handleError(TXT_INVALID_CODE & Server.HTMLEncode(intID), _
 	vbNullString, _
 	vbNullString)
 ElseIf strCType="GH" And (Nl(intPBID) Or Not IsIDType(intPBID)) Then
@@ -171,7 +171,7 @@ If Not bError And (strCType = "NC" Or strCType = "TX") And strActionType<>"DXXX"
 			IIf(strCType = "TX",", Active, ct.Code",vbNullString) & _
 			" FROM " & strSelectFrom & _
 			" WHERE ct.Code IN (" & strQCode & ")"
-	
+
 	'Retrieve Classification information
 	Set cmdCodeLookup = Server.CreateObject("ADODB.Command")
 	With cmdCodeLookup
@@ -228,7 +228,7 @@ If Not bError Then
 	Dim cmdAddRemove, _
 		rsAddRemove, _
 		intNumAffected
-	
+
 	Dim strBasicNUMSQL, _
 		strBasicVNUMSQL, _
 		strBasicModSQL, _
@@ -260,22 +260,22 @@ If Not bError Then
 						"	INNER JOIN GBL_BaseTable bt ON tm.ItemID = bt.NUM COLLATE Latin1_General_100_CI_AI" & vbCrLf & _
 						StringIf(strCType<>"PB" AND strCType<>"GH","	WHERE dbo.fn_CIC_CanUpdateRecord(bt.NUM," & user_intID & "," & g_intViewTypeCIC & ",@@LANGID,GETDATE()) <> 0" & vbCrLf) & _
 						"SET NOCOUNT OFF"
-	
+
 		strBasicModSQL = "SET NOCOUNT ON" & vbCrLf & _
 						"UPDATE btd SET MODIFIED_DATE=GETDATE(),MODIFIED_BY=" & strUserInsert & " FROM GBL_BaseTable_Description btd INNER JOIN @AffectedNUMs tm ON btd.NUM=tm.NUM" & vbCrLf & _
 						"SET NOCOUNT OFF"
-		
+
 		strPubModSQL = "SET NOCOUNT ON" & vbCrLf & _
 						"UPDATE pb SET MODIFIED_DATE=GETDATE(),MODIFIED_BY=" & strUserInsert & " FROM CIC_BT_PB pb INNER JOIN @AffectedNUMs tm ON pb.NUM=tm.NUM" & vbCrLf & _
 						"SET NOCOUNT OFF"
-	
+
 		strBasicCICCheckSQL = "SET NOCOUNT ON" & vbCrLf & _
 							"INSERT INTO CIC_BaseTable (NUM,CREATED_DATE,CREATED_BY,MODIFIED_DATE,MODIFIED_BY)" & vbCrLf & _
 							"	SELECT tm.NUM,GETDATE()," & strUserInsert & ",GETDATE()," & strUserInsert & vbCrLf & _
 							"	FROM @tmpNUMs tm" & vbCrLf & _
 							"	WHERE NOT EXISTS(SELECT * FROM CIC_BaseTable cbt WHERE cbt.NUM=tm.NUM)" & vbCrLf & _
 							"SET NOCOUNT OFF"
-	
+
 		strBasicCCRCheckSQL = "SET NOCOUNT ON" & vbCrLf & _
 							"INSERT INTO CCR_BaseTable (NUM,CREATED_DATE,CREATED_BY,MODIFIED_DATE,MODIFIED_BY)" & vbCrLf & _
 							"	SELECT tm.NUM,GETDATE()," & strUserInsert & ",GETDATE()," & strUserInsert & vbCrLf & _
@@ -690,7 +690,7 @@ If Not bError Then
 								"DELETE FROM @tmpNUMs"
 							.CommandText = strSQL
 						End If
-						
+
 						cmdHistory.Parameters("@FieldName").Value = "TAXONOMY"
 
 					'###################
@@ -723,7 +723,7 @@ If Not bError Then
 										"		INNER JOIN CIC_BT_PB pb ON tm.NUM=pb.NUM" & vbCrLf & _
 										"	WHERE pb.PB_ID=" & intPBID & vbCrLf & _
 										"		AND NOT EXISTS(SELECT * FROM CIC_BT_PB_GH pr WHERE pr.GH_ID IN (" & intID & ") AND pr.BT_PB_ID=pb.BT_PB_ID)" & vbCrLf & _
-										"		AND dbo.fn_CIC_CanUpdatePub(pb.NUM,pb.PB_ID," & user_intID & "," & g_intViewTypeCIC & ",@@LANGID,GETDATE()) <> 0" & vbCrLf & _	
+										"		AND dbo.fn_CIC_CanUpdatePub(pb.NUM,pb.PB_ID," & user_intID & "," & g_intViewTypeCIC & ",@@LANGID,GETDATE()) <> 0" & vbCrLf & _
 										"	SET NOCOUNT OFF" & vbCrLf & _
 										"END" & vbCrLf & _
 										"SET NOCOUNT ON" & vbCrLf & _
@@ -771,7 +771,7 @@ If Not bError Then
 										"INSERT INTO @tmpNUMs SELECT DISTINCT NUM FROM CIC_BT_PB pr INNER JOIN @AffectedBTPBIDs af ON pr.BT_PB_ID=af.BT_PB_ID" & vbCrLf & _
 										strPubModSQL
 							End Select
-							
+
 						End If
 
 					'###################
@@ -858,7 +858,7 @@ If Not bError Then
 
 		'Response.Write("<pre>" & .CommandText & "</pre>")
 		'Response.Flush()
-		
+
 		If strCType = "GH" And Not Nl(intSynchID) Then
 			Set rsAddRemove = cmdAddRemove.Execute
 			Set rsAddRemove = rsAddRemove.NextRecordset
